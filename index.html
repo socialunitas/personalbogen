@@ -91,8 +91,8 @@ input:focus,select:focus{border-color:var(--ink)}
         <label><input type="radio" name="art" value="Minijob">Minijob</label>
         <label><input type="radio" name="art" value="kein Minijob">Kein Minijob</label>
       </div><div class="msg"></div></div>
-    <div class="f" data-req><label for="eintritt">Eintritt (laut Vertrag) <i>*</i></label><input type="date" id="eintritt" name="eintritt"><div class="msg"></div></div>
-    <div class="f" data-req data-check="austritt"><label for="austritt">Austritt (laut Vertrag) <i>*</i></label><input type="date" id="austritt" name="austritt"><div class="msg"></div></div>
+    <div class="f" data-req><label for="eintritt">Eintritt (laut Vertrag) <i>*</i></label><input type="text" class="dt" id="eintritt" name="eintritt" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off"><div class="msg"></div></div>
+    <div class="f" data-req data-check="austritt"><label for="austritt">Austritt (laut Vertrag) <i>*</i></label><input type="text" class="dt" id="austritt" name="austritt" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off"><div class="msg"></div></div>
   </div>
 </section>
 
@@ -106,7 +106,7 @@ input:focus,select:focus{border-color:var(--ink)}
     <div class="f" data-req><label for="vorname">Vorname(n) <i>*</i></label><input type="text" id="vorname" name="vorname" autocapitalize="words"><div class="msg"></div></div>
     <div class="f" data-req><label for="nachname">Nachname <i>*</i></label><input type="text" id="nachname" name="nachname" autocapitalize="words"><div class="msg"></div></div>
     <div class="f"><label for="geburtsname">Geburtsname (falls anders)</label><input type="text" id="geburtsname" name="geburtsname" autocapitalize="words"><div class="msg"></div></div>
-    <div class="f" data-req data-check="geb"><label for="geburtsdatum">Geburtsdatum <i>*</i></label><input type="date" id="geburtsdatum" name="geburtsdatum"><div class="msg"></div></div>
+    <div class="f" data-req data-check="geb"><label for="geburtsdatum">Geburtsdatum <i>*</i></label><input type="text" class="dt" id="geburtsdatum" name="geburtsdatum" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off"><div class="msg"></div></div>
     <div class="f" data-req><label for="geburtsort">Geburtsort <i>*</i></label><input type="text" id="geburtsort" name="geburtsort"><div class="msg"></div></div>
     <div class="f" data-req><label for="staat">Staatsangehörigkeit <i>*</i></label><input type="text" id="staat" name="staat" list="staaten"><datalist id="staaten"><option>deutsch</option><option>polnisch</option><option>türkisch</option><option>bosnisch</option></datalist><div class="msg"></div></div>
     <div class="f full" data-req><label for="strasse">Straße und Hausnummer <i>*</i></label><input type="text" id="strasse" name="strasse"><div class="msg"></div></div>
@@ -289,7 +289,9 @@ function ibanOk(v){v=clean(v);if(!/^DE\d{20}$/.test(v))return false;const s=v.sl
 function svOk(v){v=clean(v);if(!/^\d{8}[A-Z]\d{3}$/.test(v))return false;const L=String(v.charCodeAt(8)-64).padStart(2,'0');const d=[...v.slice(0,8),...L,...v.slice(9,11)].map(Number);const w=[2,1,2,5,7,1,2,1,2,1,2,1];let t=0;d.forEach((x,i)=>{const p=x*w[i];t+=Math.floor(p/10)+p%10});return t%10===+v[11]}
 function steuerOk(v){v=v.replace(/\D/g,'');if(v.length!==11||v[0]==='0')return false;let p=10;for(const c of v.slice(0,10)){let s=(+c+p)%10;if(s===0)s=10;p=(s*2)%11}let c=11-p;if(c===10)c=0;return c===+v[10]}
 const typo=/@(gmall|gmial|gmai|gamil|gnail|smail)\.|outloo[kx]?x|\.(con|cam|cm|de\.de)$|hotmial|icould/i;
-const gebDate=()=>form.geburtsdatum.value; // yyyy-mm-dd
+function toISO(v){const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec((v||'').trim());if(!m)return'';const d=+m[1],mo=+m[2],y=+m[3];const dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return'';return`${m[3]}-${m[2]}-${m[1]}`}
+const gebDate=()=>toISO(form.geburtsdatum.value); // yyyy-mm-dd
+document.querySelectorAll('input.dt').forEach(el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').slice(0,8);let o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,4);if(d.length>4)o+='.'+d.slice(4);if(o!==el.value)el.value=o}));
 
 function check(f){
   const key=f.dataset.check, inp=f.querySelector('input,select'), msg=f.querySelector('.msg'), warn=f.querySelector('.warn');
@@ -301,6 +303,7 @@ function check(f){
   else {
     const v=(inp.value||'').trim();
     if(!v) err='Pflichtfeld – bitte ausfüllen.';
+    else if(inp.classList.contains('dt')&&!toISO(v)) err='Bitte als TT.MM.JJJJ eingeben, z. B. 01.01.1990.';
     else if(key==='plz'&&!/^\d{5}$/.test(v)) err='Die PLZ hat genau 5 Ziffern.';
     else if(key==='tel'&&v.replace(/\D/g,'').length<8) err='Telefonnummer ist zu kurz.';
     else if(key==='mail'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) err='Bitte eine gültige E-Mail-Adresse eingeben.';
@@ -308,8 +311,8 @@ function check(f){
     else if(key==='sv'){const c=clean(v);if(c.length!==12)err=`Die SV-Nummer hat 12 Zeichen – hier sind es ${c.length}.`;else if(!/^\d{8}[A-Z]\d{3}$/.test(c))err='Format: 8 Ziffern, 1 Buchstabe, 3 Ziffern.';else if(!svOk(c))err='Die SV-Nummer ist nicht gültig. Bitte mit dem SV-Ausweis vergleichen.';else{const g=gebDate();if(g){const [y,m,d]=g.split('-');if(c.slice(2,8)!==d+m+y.slice(2))err='Das Geburtsdatum in der SV-Nummer passt nicht zum angegebenen Geburtsdatum.';}}}
     else if(key==='steuer'){const c=v.replace(/\D/g,'');if(c.length!==11)err=`Die Steuer-ID hat 11 Ziffern – hier sind es ${c.length}.`;else if(!steuerOk(c))err='Die Steuer-ID ist nicht gültig. Bitte mit dem Brief vom Finanzamt vergleichen.';}
     else if(key==='lohn'&&!(parseFloat(v.replace(',','.'))>0)) err='Bitte einen Betrag eingeben, z. B. 18,00.';
-    else if(key==='geb'){const y=+v.slice(0,4);if(y<1940||y>new Date().getFullYear()-14)err='Bitte das Geburtsdatum prüfen.';}
-    else if(key==='austritt'&&form.eintritt.value&&v<form.eintritt.value) err='Der Austritt liegt vor dem Eintritt.';
+    else if(key==='geb'){const y=+toISO(v).slice(0,4);if(y<1940||y>new Date().getFullYear()-14)err='Bitte das Geburtsdatum prüfen.';}
+    else if(key==='austritt'&&toISO(form.eintritt.value)&&toISO(v)<toISO(form.eintritt.value)) err='Der Austritt liegt vor dem Eintritt.';
   }
   if(warn) warn.textContent = (key==='mail'&&!err&&typo.test(inp.value)) ? 'Bitte prüfen: Die Endung sieht nach einem Tippfehler aus.' : '';
   const show=touched.has(f)||f.dataset.forced;
@@ -376,7 +379,7 @@ function collect(){
     Vorname:g('vorname'),Name:g("nachname"),Firma:g('firma'),
     Beschaeftigung: mini?`Minijob ${g('rv')}`:'kein Minijob',
     DigitaleAbrechnung:g('digital'),EMail:g('email'),PLZ:g('plz'),Ort:g('ort'),Strasse:g('strasse'),
-    Eintritt:deDate(g('eintritt')),Austritt:deDate(g('austritt')),Geburtsdatum:deDate(g('geburtsdatum')),
+    Eintritt:g('eintritt'),Austritt:g('austritt'),Geburtsdatum:g('geburtsdatum'),
     Familienstand:g('familienstand'),IBAN:clean(g('iban')).replace(/(.{4})/g,'$1 ').trim(),
     Kinder:g('kinder')==='ja'?g('anzahl'):'0',Krankenkasse:g('kasse'),SVNummer:clean(g('sv')),
     SteuerID:g('steuer').replace(/\D/g,''),Stundenlohn:g('lohn').replace('.',','),Steuerklasse:g('klasse'),
