@@ -77,13 +77,27 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px light-dark
 <main>
 <form id="form" novalidate autocomplete="off">
 
-<!-- Schritt 1: Büro -->
-<section class="pg" data-name="Vom Büro auszufüllen">
-  <h2>Vom Büro auszufüllen</h2>
-  <p class="hint">Diese Angaben trägt das Büro ein, bevor das iPad weitergegeben wird.</p>
-  <div class="office grid">
+<!-- 0: Nur für Mitarbeiter -->
+<style>
+section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;color:#eef4f8;border-top-color:var(--sky)!important}
+.staff h2{color:#fff!important}
+.staff .hint{color:#b9c8dc}
+.staff .badge{display:inline-flex;align-items:center;gap:8px;font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:#141a33;background:var(--sky);border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.staff .f label,.staff .f .lab{color:#fff}
+.staff .opts label{border-color:#3d5278;color:#eef4f8;background:transparent}
+.staff .opts label:has(input:checked){border-color:var(--sky);background:#1d3554}
+.staff input[type=text]{background:#101a30;color:#fff;border-color:#3d5278}
+.staff .msg{color:#ff8a8a}
+.staff .f.bad .opts{background:transparent}
+.handover{margin-top:20px;padding:14px 16px;border-radius:12px;background:#0f1730;color:#b9c8dc;font-size:15px}
+</style>
+<section class="pg staff" data-name="Nur für Social-Unitas-Mitarbeiter">
+  <span class="badge">Nur für Social-Unitas-Mitarbeiter</span>
+  <h2>Angaben vom Büro</h2>
+  <p class="hint">Diese Angaben trägt das Büro ein, bevor das iPad an die neue Person geht. Die neue Person sieht diesen Bereich danach nicht mehr.</p>
+  <div class="grid">
     <div class="f full" data-req><span class="lab">Firma <i>*</i></span>
-      <div class="opts" id="firma">
+      <div class="opts">
         <label><input type="radio" name="firma" value="WEST">WEST</label>
         <label><input type="radio" name="firma" value="SÜD">SÜD (HS)</label>
         <label><input type="radio" name="firma" value="OST">OST (HO)</label>
@@ -94,10 +108,27 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px light-dark
         <label><input type="radio" name="art" value="Minijob">Minijob</label>
         <label><input type="radio" name="art" value="kein Minijob">Kein Minijob</label>
       </div><div class="msg"></div></div>
-    </div>
+    <div class="f" data-check="lohnopt"><label for="lohn">Stundenlohn in € <span style="font-weight:400;color:#b9c8dc">(freiwillig)</span></label><input type="text" id="lohn" name="lohn" inputmode="decimal" placeholder="z. B. 18,00"><div class="msg"></div></div>
+  </div>
+  <div class="handover">Danach auf <b>„An neue Person übergeben“</b> tippen und das iPad weitergeben.</div>
 </section>
 
-<!-- Schritt 2: Persönliches -->
+<!-- 1: Persönliche Angaben -->
+<style>
+.phone{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px}
+.f label.override{display:none!important;margin-top:8px}
+.f.mismatch label.override{display:flex!important;font-size:14px;align-items:center;gap:8px}
+.auto{font-size:13px;color:var(--acc);margin-top:4px}
+.f{position:relative}
+.acbox{position:absolute;left:0;right:0;z-index:30;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,26,51,.18);margin-top:4px;overflow:hidden}
+.acbox[hidden]{display:none}
+.acbox button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eef2f7;padding:12px 14px;font:inherit;font-size:16px;color:#141a33;cursor:pointer}
+.acbox button:last-child{border-bottom:0}
+.acbox button:active,.acbox button:hover{background:#eaf6fb}
+.acbox button span{color:#6b7a90;font-size:13px;margin-left:6px}
+.acbox .acinfo{padding:10px 14px;font-size:13px;color:#6b7a90}
+#tostaff{margin-left:0}
+</style>
 <section class="pg" data-name="Persönliche Angaben">
   <h2>1. Persönliche Angaben</h2>
   <p class="hint">Bitte so schreiben, wie es im Ausweis steht.</p>
@@ -107,19 +138,23 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px light-dark
     <div class="f" data-req><label for="vorname">Vorname(n) <i>*</i></label><input type="text" id="vorname" name="vorname" autocapitalize="words"><div class="msg"></div></div>
     <div class="f" data-req><label for="nachname">Nachname <i>*</i></label><input type="text" id="nachname" name="nachname" autocapitalize="words"><div class="msg"></div></div>
     <div class="f"><label for="geburtsname">Geburtsname (falls anders)</label><input type="text" id="geburtsname" name="geburtsname" autocapitalize="words"><div class="msg"></div></div>
-    <div class="f" data-req data-check="geb"><label for="geburtsdatum">Geburtsdatum <i>*</i></label><input type="text" class="dt" id="geburtsdatum" name="geburtsdatum" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ" autocomplete="off"><div class="msg"></div></div>
-    <div class="f" data-req><label for="geburtsort">Geburtsort <i>*</i></label><input type="text" id="geburtsort" name="geburtsort"><div class="msg"></div></div>
-    <div class="f" data-req><label for="staat">Staatsangehörigkeit <i>*</i></label><input type="text" id="staat" name="staat" list="staaten"><datalist id="staaten"><option>deutsch</option><option>polnisch</option><option>türkisch</option><option>bosnisch</option></datalist><div class="msg"></div></div>
-    <div class="f full" data-req><label for="strasse">Straße und Hausnummer <i>*</i></label><input type="text" id="strasse" name="strasse"><div class="msg"></div></div>
+    <div class="f" data-req data-check="geb"><label for="geburtsdatum">Geburtsdatum <i>*</i></label><input type="text" class="dt" id="geburtsdatum" name="geburtsdatum" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"><div class="msg"></div></div>
+    <div class="f" data-req data-check="gebort"><label for="geburtsort">Geburtsort <i>*</i></label><input type="text" id="geburtsort" name="geburtsort" autocomplete="off" autocapitalize="words" placeholder="Ort eintippen und antippen"><div class="msg"></div>
+      <label class="check override"><input type="checkbox" class="ovr">Der Ort ist trotzdem richtig geschrieben</label></div>
+    <div class="f" data-req><label for="staat">Staatsangehörigkeit <i>*</i></label><select id="staat" name="staat" class="countries" data-extra="staatenlos"></select><div class="msg"></div></div>
     <div class="f" data-req data-check="plz"><label for="plz">PLZ <i>*</i></label><input type="text" id="plz" name="plz" inputmode="numeric" maxlength="5"><div class="msg"></div></div>
-    <div class="f" data-req><label for="ort">Ort <i>*</i></label><input type="text" id="ort" name="ort"><div class="msg"></div></div>
+    <div class="f" data-req data-check="ort"><label for="ort">Ort <i>*</i></label><input type="text" id="ort" name="ort" autocomplete="off"><div class="msg"></div><div class="auto" id="ortauto"></div></div>
+    <div class="f" data-req data-check="strasse"><label for="strasse">Straße <i>*</i></label><input type="text" id="strasse" name="strasse" autocomplete="off" placeholder="Straße eintippen und antippen"><div class="msg"></div>
+      <label class="check override"><input type="checkbox" class="ovr">Die Straße ist trotzdem richtig</label></div>
+    <div class="f" data-req data-check="hnr"><label for="hnr">Hausnummer <i>*</i></label><input type="text" id="hnr" name="hnr" maxlength="10"><div class="msg"></div></div>
     <div class="f full" data-req><span class="lab">Familienstand <i>*</i></span>
       <div class="opts"><label><input type="radio" name="familienstand" value="ledig">ledig</label><label><input type="radio" name="familienstand" value="verheiratet">verheiratet</label><label><input type="radio" name="familienstand" value="geschieden">geschieden</label><label><input type="radio" name="familienstand" value="verwitwet">verwitwet</label><label><input type="radio" name="familienstand" value="eingetragene Partnerschaft">eingetr. Partnerschaft</label></div><div class="msg"></div></div>
-    <div class="f" data-req><label for="schule">Schulabschluss <i>*</i></label><select id="schule" name="schule"><option value="">Bitte wählen</option><option>ohne Abschluss</option><option>ESA (Hauptschule)</option><option>MSA (Realschule)</option><option>Fachhochschulreife</option><option>Abitur</option></select><div class="msg"></div></div>
+    <div class="f" data-req><label for="schule">Schulabschluss <i>*</i></label><select id="schule" name="schule"><option value="">Bitte wählen</option><option>ohne Abschluss</option><option>ESA (Hauptschule)</option><option>MSA (Realschule)</option><option>Fachhochschulreife</option><option>Abitur</option><option>ausländischer Abschluss</option></select><div class="msg"></div></div>
     <div class="f"><label for="beruf">Berufsabschluss</label><input type="text" id="beruf" name="beruf" placeholder="z. B. Erzieherin, keiner"><div class="msg"></div></div>
-    <div class="f" data-req data-check="tel"><label for="telefon">Handynummer <i>*</i></label><input type="tel" id="telefon" name="telefon" inputmode="tel"><div class="msg"></div></div>
-    <div class="f" data-req data-check="mail"><label for="email">E-Mail <i>*</i></label><input type="email" id="email" name="email" inputmode="email" autocapitalize="off" spellcheck="false"><div class="msg"></div><div class="warn"></div></div>
-    <div class="f"><label for="empfohlen">Empfohlen von</label><input type="text" id="empfohlen" name="empfohlen"><div class="msg"></div></div>
+    <div class="f full" data-req data-check="tel"><label for="telefon">Handynummer <i>*</i></label>
+      <div class="phone"><select id="vorwahl" name="vorwahl" aria-label="Ländervorwahl"></select><input type="tel" id="telefon" name="telefon" inputmode="tel" placeholder="z. B. 0151 23456789"></div><div class="msg"></div></div>
+    <div class="f full" data-req data-check="mail"><label for="email">E-Mail <i>*</i></label><input type="email" id="email" name="email" inputmode="email" autocapitalize="off" spellcheck="false"><div class="msg"></div><div class="warn"></div></div>
+    <div class="f full"><label for="empfohlen">Empfohlen von</label><input type="text" id="empfohlen" name="empfohlen"><div class="msg"></div></div>
     <div class="f full" data-req><span class="lab">WhatsApp <i>*</i></span>
       <p class="hint" style="margin:0 0 8px">Darf Social Unitas Ihre Telefonnummer zur Kontaktaufnahme über WhatsApp verwenden? Dabei können Daten an WhatsApp übermittelt werden.</p>
       <div class="opts"><label><input type="radio" name="whatsapp" value="ja">Ich willige ein</label><label><input type="radio" name="whatsapp" value="nein">Ich willige nicht ein</label></div><div class="msg"></div></div>
@@ -128,24 +163,25 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px light-dark
   </div>
 </section>
 
-<!-- Schritt 3: Bank, Kinder, Versicherung -->
+<!-- 2: Bank, Kinder, Versicherung -->
 <section class="pg" data-name="Bank und Sozialversicherung">
   <h2>2. Bank, Kinder, Versicherung</h2>
   <p class="hint">Die Nummern werden sofort geprüft. Bitte Bankkarte, SV-Ausweis und Steuer-ID-Brief bereithalten.</p>
   <div class="grid">
     <div class="f full" data-req data-check="iban"><label for="iban">IBAN <i>*</i></label><input type="text" id="iban" name="iban" autocapitalize="characters" spellcheck="false" placeholder="DE00 0000 0000 0000 0000 00"><div class="msg"></div></div>
-    <div class="f full" data-req><label for="bank">Name der Bank <i>*</i></label><input type="text" id="bank" name="bank"><div class="msg"></div></div>
+    <div class="f full" data-req><label for="bank">Name der Bank <i>*</i></label><input type="text" id="bank" name="bank"><div class="msg"></div><div class="auto" id="bankauto"></div></div>
     <div class="f full" data-req><span class="lab">Bekommen Sie Kindergeld für Kinder? <i>*</i></span>
       <div class="opts"><label><input type="radio" name="kinder" value="nein">Nein</label><label><input type="radio" name="kinder" value="ja">Ja</label></div><div class="msg"></div></div>
-    <div class="f" data-req id="anzahlbox" hidden><label for="anzahl">Anzahl der Kinder <i>*</i></label><input type="number" id="anzahl" name="anzahl" min="1" max="15" inputmode="numeric"><div class="msg"></div></div>
+    <div class="f" data-req data-check="anzahl" id="anzahlbox" hidden><label for="anzahl">Kinderfreibetrag / Anzahl der Kinder <i>*</i></label><input type="text" id="anzahl" name="anzahl" inputmode="decimal" maxlength="4" placeholder="z. B. 1 oder 0,5"><div class="auto">0,5 = Kind wird mit dem anderen Elternteil geteilt.</div><div class="msg"></div></div>
     <div class="f full" data-req><span class="lab">Krankenversicherung <i>*</i></span>
       <div class="opts"><label><input type="radio" name="kv" value="gesetzlich">gesetzlich</label><label><input type="radio" name="kv" value="privat">privat</label></div><div class="msg"></div></div>
-    <div class="f full" data-req><label for="kasse">Name der Krankenkasse <i>*</i></label><input type="text" id="kasse" name="kasse" list="kassen"><datalist id="kassen"><option>Techniker Krankenkasse</option><option>AOK Rheinland/Hamburg</option><option>AOK Nordwest</option><option>Barmer</option><option>DAK</option><option>HEK</option><option>KKH</option><option>IKK classic</option><option>Mobil Krankenkasse</option></datalist><div class="msg"></div></div>
+    <div class="f full" data-req id="kassebox" hidden><label for="kasse">Krankenkasse <i>*</i></label><select id="kasse" name="kasse"></select><div class="msg"></div>
+      <p class="hint" style="margin:6px 0 0">Tipp: Der genaue Name steht auf der Versichertenkarte, z. B. „AOK Rheinland/Hamburg“ statt nur „AOK“.</p></div>
+    <div class="f full" data-req id="kasseandersbox" hidden><label for="kasseanders">Name der Krankenkasse / Versicherung <i>*</i></label><input type="text" id="kasseanders" name="kasseanders"><div class="msg"></div></div>
     <div class="f" data-req data-check="sv"><label for="sv">Sozialversicherungsnummer <i>*</i></label><input type="text" id="sv" name="sv" autocapitalize="characters" spellcheck="false" maxlength="15" placeholder="12 Zeichen, z. B. 12345678A123"><div class="msg"></div></div>
     <div class="f" data-req data-check="steuer"><label for="steuer">Steuer-ID <i>*</i></label><input type="text" id="steuer" name="steuer" inputmode="numeric" maxlength="14" placeholder="11 Ziffern"><div class="msg"></div></div>
     <div class="f" data-req><label for="klasse">Steuerklasse <i>*</i></label><select id="klasse" name="klasse"><option value="">Bitte wählen</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select><div class="msg"></div></div>
     <div class="f" data-req><label for="konf">Konfession <i>*</i></label><select id="konf" name="konf"><option value="">Bitte wählen</option><option>keine</option><option>evangelisch</option><option>katholisch</option><option>islamisch</option><option>andere</option></select><div class="msg"></div></div>
-    <div class="f"><label for="lohn">Stundenlohn in € <span style="font-weight:400;color:var(--mute)">(freiwillig)</span></label><input type="text" id="lohn" name="lohn" inputmode="decimal" placeholder="z. B. 18,00"><div class="msg"></div></div>
   </div>
 </section>
 
@@ -218,6 +254,7 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px light-dark
 </style>
 <nav class="nav" id="nav"><div class="in">
   <button type="button" class="btn ghost" id="back">Zurück</button>
+  <button type="button" class="mini" id="tostaff" hidden>Büro-Seite</button>
   <span class="sp" id="navmsg"></span>
   <button type="button" class="btn" id="next">Weiter</button>
 </div></nav>
@@ -297,25 +334,110 @@ const clean=v=>v.replace(/\s+/g,'').toUpperCase();
 function ibanOk(v){v=clean(v);if(!/^DE\d{20}$/.test(v))return false;const s=v.slice(4)+v.slice(0,4);let r=0;for(const ch of s){const n=/\d/.test(ch)?ch:String(ch.charCodeAt(0)-55);for(const d of n)r=(r*10+ +d)%97}return r===1}
 function svOk(v){v=clean(v);if(!/^\d{8}[A-Z]\d{3}$/.test(v))return false;const L=String(v.charCodeAt(8)-64).padStart(2,'0');const d=[...v.slice(0,8),...L,...v.slice(9,11)].map(Number);const w=[2,1,2,5,7,1,2,1,2,1,2,1];let t=0;d.forEach((x,i)=>{const p=x*w[i];t+=Math.floor(p/10)+p%10});return t%10===+v[11]}
 function steuerOk(v){v=v.replace(/\D/g,'');if(v.length!==11||v[0]==='0')return false;let p=10;for(const c of v.slice(0,10)){let s=(+c+p)%10;if(s===0)s=10;p=(s*2)%11}let c=11-p;if(c===10)c=0;return c===+v[10]}
+/* ---------- Listen ---------- */
+const COUNTRIES=[["AF", "Afghanistan"], ["EG", "Ägypten"], ["AX", "Ålandinseln"], ["AL", "Albanien"], ["DZ", "Algerien"], ["AS", "Amerikanisch-Samoa"], ["VI", "Amerikanische Jungferninseln"], ["AD", "Andorra"], ["AO", "Angola"], ["AI", "Anguilla"], ["AG", "Antigua und Barbuda"], ["GQ", "Äquatorialguinea"], ["AR", "Argentinien"], ["AM", "Armenien"], ["AW", "Aruba"], ["AZ", "Aserbaidschan"], ["ET", "Äthiopien"], ["AU", "Australien"], ["BS", "Bahamas"], ["BH", "Bahrain"], ["BD", "Bangladesch"], ["BB", "Barbados"], ["BY", "Belarus"], ["BE", "Belgien"], ["BZ", "Belize"], ["BJ", "Benin"], ["BM", "Bermuda"], ["BT", "Bhutan"], ["BO", "Bolivien"], ["BA", "Bosnien und Herzegowina"], ["BW", "Botsuana"], ["BR", "Brasilien"], ["VG", "Britische Jungferninseln"], ["BN", "Brunei Darussalam"], ["BG", "Bulgarien"], ["BF", "Burkina Faso"], ["BI", "Burundi"], ["CV", "Cabo Verde"], ["CL", "Chile"], ["CN", "China"], ["CK", "Cookinseln"], ["CR", "Costa Rica"], ["CI", "Côte d’Ivoire"], ["CW", "Curaçao"], ["DK", "Dänemark"], ["DE", "Deutschland"], ["DM", "Dominica"], ["DO", "Dominikanische Republik"], ["DJ", "Dschibuti"], ["EC", "Ecuador"], ["SV", "El Salvador"], ["ER", "Eritrea"], ["EE", "Estland"], ["SZ", "Eswatini"], ["FK", "Falklandinseln"], ["FO", "Färöer"], ["FJ", "Fidschi"], ["FI", "Finnland"], ["FR", "Frankreich"], ["GF", "Französisch-Guayana"], ["PF", "Französisch-Polynesien"], ["GA", "Gabun"], ["GM", "Gambia"], ["GE", "Georgien"], ["GH", "Ghana"], ["GI", "Gibraltar"], ["GD", "Grenada"], ["GR", "Griechenland"], ["GL", "Grönland"], ["GP", "Guadeloupe"], ["GU", "Guam"], ["GT", "Guatemala"], ["GG", "Guernsey"], ["GN", "Guinea"], ["GW", "Guinea-Bissau"], ["GY", "Guyana"], ["HT", "Haiti"], ["HN", "Honduras"], ["IN", "Indien"], ["ID", "Indonesien"], ["IQ", "Irak"], ["IR", "Iran"], ["IE", "Irland"], ["IS", "Island"], ["IM", "Isle of Man"], ["IL", "Israel"], ["IT", "Italien"], ["JM", "Jamaika"], ["JP", "Japan"], ["YE", "Jemen"], ["JE", "Jersey"], ["JO", "Jordanien"], ["KY", "Kaimaninseln"], ["KH", "Kambodscha"], ["CM", "Kamerun"], ["CA", "Kanada"], ["BQ", "Karibische Niederlande"], ["KZ", "Kasachstan"], ["QA", "Katar"], ["KE", "Kenia"], ["KG", "Kirgisistan"], ["KI", "Kiribati"], ["CC", "Kokosinseln"], ["CO", "Kolumbien"], ["KM", "Komoren"], ["CG", "Kongo-Brazzaville"], ["CD", "Kongo-Kinshasa"], ["XK", "Kosovo"], ["HR", "Kroatien"], ["CU", "Kuba"], ["KW", "Kuwait"], ["LA", "Laos"], ["LS", "Lesotho"], ["LV", "Lettland"], ["LB", "Libanon"], ["LR", "Liberia"], ["LY", "Libyen"], ["LI", "Liechtenstein"], ["LT", "Litauen"], ["LU", "Luxemburg"], ["MG", "Madagaskar"], ["MW", "Malawi"], ["MY", "Malaysia"], ["MV", "Malediven"], ["ML", "Mali"], ["MT", "Malta"], ["MA", "Marokko"], ["MH", "Marshallinseln"], ["MQ", "Martinique"], ["MR", "Mauretanien"], ["MU", "Mauritius"], ["YT", "Mayotte"], ["MX", "Mexiko"], ["FM", "Mikronesien"], ["MC", "Monaco"], ["MN", "Mongolei"], ["ME", "Montenegro"], ["MS", "Montserrat"], ["MZ", "Mosambik"], ["MM", "Myanmar"], ["NA", "Namibia"], ["NR", "Nauru"], ["NP", "Nepal"], ["NC", "Neukaledonien"], ["NZ", "Neuseeland"], ["NI", "Nicaragua"], ["NL", "Niederlande"], ["NE", "Niger"], ["NG", "Nigeria"], ["NU", "Niue"], ["KP", "Nordkorea"], ["MP", "Nördliche Marianen"], ["MK", "Nordmazedonien"], ["NF", "Norfolkinsel"], ["NO", "Norwegen"], ["OM", "Oman"], ["AT", "Österreich"], ["PK", "Pakistan"], ["PS", "Palästinensische Autonomiegebiete"], ["PW", "Palau"], ["PA", "Panama"], ["PG", "Papua-Neuguinea"], ["PY", "Paraguay"], ["PE", "Peru"], ["PH", "Philippinen"], ["PN", "Pitcairninseln"], ["PL", "Polen"], ["PT", "Portugal"], ["PR", "Puerto Rico"], ["MD", "Republik Moldau"], ["RE", "Réunion"], ["RW", "Ruanda"], ["RO", "Rumänien"], ["RU", "Russland"], ["SB", "Salomonen"], ["ZM", "Sambia"], ["WS", "Samoa"], ["SM", "San Marino"], ["ST", "São Tomé und Príncipe"], ["SA", "Saudi-Arabien"], ["SE", "Schweden"], ["CH", "Schweiz"], ["SN", "Senegal"], ["RS", "Serbien"], ["SC", "Seychellen"], ["SL", "Sierra Leone"], ["ZW", "Simbabwe"], ["SG", "Singapur"], ["SX", "Sint Maarten"], ["SK", "Slowakei"], ["SI", "Slowenien"], ["SO", "Somalia"], ["HK", "Sonderverwaltungsregion Hongkong"], ["MO", "Sonderverwaltungsregion Macau"], ["ES", "Spanien"], ["SJ", "Spitzbergen und Jan Mayen"], ["LK", "Sri Lanka"], ["BL", "St. Barthélemy"], ["SH", "St. Helena"], ["KN", "St. Kitts und Nevis"], ["LC", "St. Lucia"], ["MF", "St. Martin"], ["PM", "St. Pierre und Miquelon"], ["VC", "St. Vincent und die Grenadinen"], ["ZA", "Südafrika"], ["SD", "Sudan"], ["KR", "Südkorea"], ["SS", "Südsudan"], ["SR", "Suriname"], ["SY", "Syrien"], ["TJ", "Tadschikistan"], ["TW", "Taiwan"], ["TZ", "Tansania"], ["TH", "Thailand"], ["TL", "Timor-Leste"], ["TG", "Togo"], ["TK", "Tokelau"], ["TO", "Tonga"], ["TT", "Trinidad und Tobago"], ["TD", "Tschad"], ["CZ", "Tschechien"], ["TN", "Tunesien"], ["TR", "Türkei"], ["TM", "Turkmenistan"], ["TC", "Turks- und Caicosinseln"], ["TV", "Tuvalu"], ["UG", "Uganda"], ["UA", "Ukraine"], ["HU", "Ungarn"], ["UY", "Uruguay"], ["UZ", "Usbekistan"], ["VU", "Vanuatu"], ["VA", "Vatikanstadt"], ["VE", "Venezuela"], ["AE", "Vereinigte Arabische Emirate"], ["US", "Vereinigte Staaten"], ["GB", "Vereinigtes Königreich"], ["VN", "Vietnam"], ["WF", "Wallis und Futuna"], ["CX", "Weihnachtsinsel"], ["EH", "Westsahara"], ["CF", "Zentralafrikanische Republik"], ["CY", "Zypern"]];
+const DIAL=[['DE',49],['AT',43],['CH',41],['PL',48],['TR',90],['SY',963],['AF',93],['IR',98],['IQ',964],['UA',380],['RU',7],['RO',40],['BG',359],['RS',381],['BA',387],['HR',385],['XK',383],['AL',355],['MK',389],['ME',382],['SI',386],['HU',36],['CZ',420],['SK',421],['GR',30],['IT',39],['ES',34],['PT',351],['FR',33],['NL',31],['BE',32],['LU',352],['DK',45],['SE',46],['NO',47],['FI',358],['GB',44],['IE',353],['LT',370],['LV',371],['EE',372],['US',1],['CA',1],['LB',961],['PS',970],['JO',962],['EG',20],['MA',212],['TN',216],['DZ',213],['LY',218],['ER',291],['ET',251],['SO',252],['SD',249],['GH',233],['NG',234],['GM',220],['SN',221],['GN',224],['CM',237],['TG',228],['BJ',229],['CI',225],['KE',254],['IN',91],['PK',92],['BD',880],['LK',94],['CN',86],['VN',84],['TH',66],['PH',63],['BR',55],['MX',52],['CO',57],['AM',374],['GE',995],['AZ',994],['KZ',7]];
+const flag=iso=>iso.replace(/./g,c=>String.fromCodePoint(127397+c.charCodeAt(0)));
+const cname=iso=>(COUNTRIES.find(c=>c[0]===iso)||[,iso])[1];
+const KASSEN=[
+ ['Ersatzkassen',['Techniker Krankenkasse (TK)','BARMER','DAK-Gesundheit','KKH Kaufmännische Krankenkasse','hkk Krankenkasse','HEK - Hanseatische Krankenkasse']],
+ ['AOK',['AOK Rheinland/Hamburg','AOK NordWest','AOK Niedersachsen','AOK Bremen/Bremerhaven','AOK Nordost','AOK Baden-Württemberg','AOK Bayern','AOK Hessen','AOK PLUS','AOK Rheinland-Pfalz/Saarland','AOK Sachsen-Anhalt']],
+ ['IKK',['IKK classic','IKK - Die Innovationskasse','IKK gesund plus','IKK Südwest','BIG direkt gesund']],
+ ['Knappschaft / LKK',['KNAPPSCHAFT','Landwirtschaftliche Krankenkasse (SVLFG)']],
+ ['Betriebskrankenkassen (BKK)',['Audi BKK','BAHN-BKK','BERGISCHE KRANKENKASSE','Bertelsmann BKK','BKK Akzo Nobel Bayern','BKK Diakonie','BKK DürkoppAdler','BKK EUREGIO','BKK exklusiv','BKK Faber-Castell & Partner','BKK firmus','BKK Freudenberg','BKK GILDEMEISTER SEIDENSTICKER','BKK HERKULES','BKK Linde','bkk melitta hmr','BKK PFAFF','BKK ProVita','BKK Public','BKK SBH','BKK Scheufelen','BKK Technoform','BKK VDN','BKK VerbundPlus','BKK Werra-Meissner','BKK WIRTSCHAFT & FINANZEN','BKK24','Bosch BKK','Continentale BKK','Debeka BKK','energie-BKK','Heimat Krankenkasse','mhplus Krankenkasse','mkk - meine krankenkasse','Mobil Krankenkasse','novitas bkk','pronova BKK','R+V Betriebskrankenkasse','Salus BKK','SBK','SECURVITA Krankenkasse','SKD BKK','TUI BKK','VIACTIV Krankenkasse','vivida bkk','WMF BKK','ZF BKK','BMW BKK','Mercedes-Benz BKK','BKK Deutsche Bank AG','BKK MAHLE','BKK Miele','BKK PwC','BKK Salzgitter','BKK Würth','Ernst & Young BKK','Krones BKK','Südzucker-BKK']]
+];
+const BANKS={'20050550':'Hamburger Sparkasse (Haspa)','20040000':'Commerzbank','20070000':'Deutsche Bank','20070024':'Deutsche Bank','20010020':'Postbank','20190003':'Hamburger Volksbank','20030000':'UniCredit Bank (HypoVereinsbank)','20690500':'Sparda-Bank Hamburg','21352240':'Sparkasse Holstein','23051030':'Sparkasse Südholstein','20041111':'comdirect','20041133':'comdirect','20041144':'comdirect','20041155':'comdirect','20041177':'comdirect','50010517':'ING','12030000':'DKB Deutsche Kreditbank','10011001':'N26','10010178':'Revolut','11010100':'Solaris','50024024':'C24 Bank','30020900':'TARGOBANK','76026000':'norisbank','10077777':'norisbank','20120000':'Joh. Berenberg, Gossler & Co.','20050000':'Hamburg Commercial Bank','10010010':'Postbank','70022200':'Fidor Bank','12030900':'Merkur Privatbank','20020200':'Bank für Sozialwirtschaft'};
+let BLZ=null; // aus blz.txt (Bundesbank), falls vorhanden
+async function loadBLZ(){if(BLZ!==null)return;BLZ={};try{const r=await fetch('blz.txt',{cache:'force-cache'});if(!r.ok)return;const buf=await r.arrayBuffer();const txt=new TextDecoder('iso-8859-1').decode(buf);for(const ln of txt.split(/\r?\n/)){if(ln.length<134||ln[8]!=='1')continue;const blz=ln.slice(0,8);if(!BLZ[blz])BLZ[blz]=ln.slice(107,134).trim()||ln.slice(9,67).trim()}}catch(e){}}
+
+/* ---------- Adressprüfung ---------- */
+async function getJSON(u,ms=7000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(r.status===404)return null;if(!r.ok)throw new Error('http');return await r.json()}finally{clearTimeout(t)}}
+const OPENPLZ='https://openplzapi.org/de/',PHOTON='https://photon.komoot.io/api/?lang=de&';
+const norm=s=>(s||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/str\.(?=\s|$)/g,'strasse').replace(/[^a-z0-9]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let plzState={plz:'',places:null,streets:null};
+async function placesForPLZ(plz){
+  try{const L=await getJSON(`${OPENPLZ}Localities?postalCode=${plz}&pageSize=50`);return [...new Set((L||[]).map(x=>x.name).filter(Boolean))]}catch(e){}
+  try{const z=await getJSON(`https://api.zippopotam.us/de/${plz}`);return z?[...new Set(z.places.map(p=>p['place name']))]:[]}catch(e){}
+  try{const j=await getJSON(`${PHOTON}limit=20&q=${plz}%20Deutschland`);const n=j.features.map(f=>f.properties).filter(p=>p.postcode===plz&&p.countrycode==='DE').map(p=>p.city||p.name).filter(Boolean);return n.length?[...new Set(n)]:null}catch(e){}
+  return null;
+}
+async function loadPLZ(plz){
+  plzState={plz,places:null,streets:null};
+  const places=await placesForPLZ(plz);if(plzState.plz!==plz)return;
+  plzState.places=places;
+  const o=form.ort;if(places&&places.length&&(!o.value.trim()||o.dataset.auto)){o.value=places[0];o.dataset.auto=1;$('#ortauto').textContent='✓ Ort zur PLZ automatisch eingetragen.'}
+  recheck('plz','ort');
+  try{let all=[];for(let p=1;p<=30;p++){const S=await getJSON(`${OPENPLZ}Streets?postalCode=${plz}&page=${p}&pageSize=50`);if(plzState.plz!==plz)return;if(!S)break;all=all.concat(S.map(x=>x.name));if(S.length<50)break}
+    plzState.streets=all.length?[...new Set(all.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de')):null;
+  }catch(e){plzState.streets=null}
+  recheck('strasse');
+}
+async function photon(q,tag,limit=12){const j=await getJSON(`${PHOTON}limit=${limit}&q=${encodeURIComponent(q)}&osm_tag=${tag}`);return (j&&j.features||[]).map(f=>f.properties)}
+const PLACE_TYPES=['city','town','village','municipality','hamlet','borough','suburb'];
+async function srcGebort(q){
+  const P=(await photon(q,'place',15)).filter(p=>PLACE_TYPES.includes(p.osm_value)&&p.name);
+  const seen=new Set(),out=[];
+  for(const p of P){const k=p.name+'|'+p.countrycode;if(seen.has(k))continue;seen.add(k);
+    const sub=[p.countrycode==='DE'?(p.state||''):'',p.country||''].filter(Boolean).join(', ');
+    out.push({value:p.name,sub,data:{cc:p.countrycode||'',country:p.country||''}})}
+  return out;
+}
+async function srcOrt(q){
+  if(plzState.places&&plzState.places.length)return plzState.places.filter(n=>norm(n).startsWith(norm(q).slice(0,2))).map(n=>({value:n}));
+  return (await photon(q+' Deutschland','place',12)).filter(p=>p.countrycode==='DE'&&PLACE_TYPES.includes(p.osm_value)).map(p=>({value:p.name,sub:p.state||''}));
+}
+async function srcStrasse(q){
+  const nq=norm(q);
+  if(plzState.streets&&plzState.streets.length){const st=plzState.streets.filter(n=>norm(n).includes(nq));st.sort((a,b)=>(norm(b).startsWith(nq))-(norm(a).startsWith(nq)));return st.slice(0,8).map(n=>({value:n.replace(/str\.$/,'straße').replace(/Str\.$/,'Straße')}))}
+  const plz=form.plz.value.trim(),ort=form.ort.value.trim();
+  const P=(await photon(`${q} ${plz} ${ort}`.trim(),'highway',15)).filter(p=>p.countrycode==='DE'&&p.name&&(!plz||!p.postcode||p.postcode===plz||(ort&&norm(p.city)===norm(ort))));
+  return [...new Set(P.map(p=>p.name))].map(n=>({value:n}));
+}
+function autocomplete(inp,source){
+  const box=document.createElement('div');box.className='acbox';box.hidden=true;inp.insertAdjacentElement('afterend',box);
+  let t=null,seq=0;
+  const pick=it=>{inp.value=it.value;inp.dataset.picked='1';inp._data=it.data||{};box.hidden=true;const f=inp.closest('.f');touched.add(f);check(f)};
+  const fix=()=>{if(inp.dataset.picked||inp._q!==inp.value.trim())return;const hit=(inp._items||[]).find(it=>norm(it.value)===norm(inp.value));if(hit)pick(hit)};
+  const run=async()=>{const q=inp.value.trim();const my=++seq;let items;try{items=await source(q);inp._svc=true}catch(e){items=[];inp._svc=false}
+    if(my!==seq)return;inp._q=q;inp._items=items;
+    box.innerHTML='';
+    if(document.activeElement===inp){items.slice(0,7).forEach(it=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<b>${esc(it.value)}</b>${it.sub?`<span>${esc(it.sub)}</span>`:''}`;b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>pick(it));box.appendChild(b)});
+      if(!items.length&&inp._svc){box.innerHTML='<div class="acinfo">Nichts gefunden – bitte Schreibweise prüfen.</div>'}
+      box.hidden=!box.childElementCount}
+    else{fix();const f=inp.closest('.f');if(touched.has(f))check(f)}};
+  inp.addEventListener('input',()=>{delete inp.dataset.picked;inp._data={};clearTimeout(t);if(inp.value.trim().length<2){box.hidden=true;inp._q=null;return}t=setTimeout(run,300)});
+  inp.addEventListener('focus',()=>{if(inp.value.trim().length>=2&&!inp.dataset.picked){clearTimeout(t);t=setTimeout(run,50)}});
+  inp.addEventListener('blur',()=>setTimeout(()=>{box.hidden=true;fix();const f=inp.closest('.f');if(touched.has(f))check(f)},200));
+}
+const acBad=inp=>!inp.dataset.picked&&inp._svc===true&&inp._q===inp.value.trim()&&!(inp._items||[]).some(it=>norm(it.value)===norm(inp.value));
+function recheck(...keys){keys.forEach(k=>{const f=document.querySelector(`.f[data-check="${k}"]`);if(f&&(touched.has(f)||f.dataset.forced))check(f)})}
+
 const typo=/@(gmall|gmial|gmai|gamil|gnail|smail)\.|outloo[kx]?x|\.(con|cam|cm|de\.de)$|hotmial|icould/i;
 function toISO(v){const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec((v||'').trim());if(!m)return'';const d=+m[1],mo=+m[2],y=+m[3];const dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return'';return`${m[3]}-${m[2]}-${m[1]}`}
 const gebDate=()=>toISO(form.geburtsdatum.value); // yyyy-mm-dd
 document.querySelectorAll('input.dt').forEach(el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').slice(0,8);let o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,4);if(d.length>4)o+='.'+d.slice(4);if(o!==el.value)el.value=o}));
 
 function check(f){
-  const key=f.dataset.check, inp=f.querySelector('input,select'), msg=f.querySelector('.msg'), warn=f.querySelector('.warn');
+  const key=f.dataset.check, inp=f.querySelector('input:not([type=checkbox]):not(.ovr),textarea')||f.querySelector('select'), msg=f.querySelector('.msg'), warn=f.querySelector('.warn');
   let err='';
   const radios=f.querySelectorAll('input[type=radio]');
   if(radios.length){ if(![...radios].some(r=>r.checked)) err='Bitte auswählen.'; }
   else if(key==='confirm'){ if(!$('#confirm').checked) err='Bitte bestätigen.'; }
   else if(key==='sig'){ if(!signed) err='Bitte unterschreiben.'; }
-  else if(key==='whatsapp'){ if(!form.whatsapp.checked) err='Bitte zustimmen, um fortzufahren.'; }
   else {
     const v=(inp.value||'').trim();
     if(!v) err='Pflichtfeld – bitte ausfüllen.';
     else if(inp.classList.contains('dt')&&!toISO(v)) err='Bitte als TT.MM.JJJJ eingeben, z. B. 01.01.1990.';
     else if(key==='plz'&&!/^\d{5}$/.test(v)) err='Die PLZ hat genau 5 Ziffern.';
-    else if(key==='tel'&&v.replace(/\D/g,'').length<8) err='Telefonnummer ist zu kurz.';
+    else if(key==='plz'&&plzState.plz===v&&plzState.places&&!plzState.places.length) err='Diese PLZ gibt es nicht. Bitte prüfen.';
+    else if(key==='ort'&&plzState.places&&plzState.places.length&&plzState.plz===form.plz.value.trim()&&!plzState.places.some(n=>norm(n)===norm(v))) err=`Der Ort passt nicht zur PLZ ${plzState.plz} (richtig: ${plzState.places.join(' / ')}).`;
+    else if(key==='strasse'&&/\d/.test(v)) err='Bitte nur den Straßennamen – die Hausnummer kommt ins nächste Feld.';
+    else if(key==='strasse'&&acBad(inp)&&!f.querySelector('.ovr').checked) err=`Diese Straße wurde ${form.plz.value.trim()?'unter der PLZ '+form.plz.value.trim()+' ':''}nicht gefunden. Bitte aus der Liste antippen oder prüfen.`;
+    else if(key==='hnr'&&!/^\d{1,4}\s?[a-zA-Z]?(\s?[-\/]\s?\d{0,4}\s?[a-zA-Z]?)?$/.test(v)) err='Bitte nur die Hausnummer eingeben, z. B. 12 oder 12a.';
+    else if(key==='gebort'&&acBad(inp)&&!f.querySelector('.ovr').checked) err='Diesen Ort haben wir nicht gefunden. Bitte aus der Liste antippen oder Schreibweise prüfen.';
+    else if(key==='anzahl'&&!(/^\d{1,2}([,.][05])?$/.test(v)&&parseFloat(v.replace(',','.'))>=0.5&&parseFloat(v.replace(',','.'))<=20)) err='Bitte eine Zahl in halben Schritten eingeben, z. B. 1, 1,5 oder 0,5.';
+    else if(key==='tel'){const n=v.replace(/\D/g,'').replace(/^0+/,'');const de=form.vorwahl.value==='DE';if(/[^\d\s\/()+-]/.test(v))err='Bitte nur Ziffern eingeben.';else if(n.length<(de?9:6))err='Die Nummer ist zu kurz.';else if(n.length>(de?12:14))err='Die Nummer ist zu lang.';}
     else if(key==='mail'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) err='Bitte eine gültige E-Mail-Adresse eingeben.';
     else if(key==='iban'){const c=clean(v);if(!c.startsWith('DE'))err='Die IBAN muss mit DE beginnen.';else if(c.length!==22)err=`Eine deutsche IBAN hat 22 Zeichen – hier sind es ${c.length}.`;else if(!ibanOk(c))err='Die IBAN ist nicht gültig. Bitte jede Ziffer mit der Bankkarte vergleichen.';}
     else if(key==='sv'){const c=clean(v);if(c.length!==12)err=`Die SV-Nummer hat 12 Zeichen – hier sind es ${c.length}.`;else if(!/^\d{8}[A-Z]\d{3}$/.test(c))err='Format: 8 Ziffern, 1 Buchstabe, 3 Ziffern.';else if(!svOk(c))err='Die SV-Nummer ist nicht gültig. Bitte mit dem SV-Ausweis vergleichen.';else{const g=gebDate();if(g){const [y,m,d]=g.split('-');if(c.slice(2,8)!==d+m+y.slice(2))err='Das Geburtsdatum in der SV-Nummer passt nicht zum angegebenen Geburtsdatum.';}}}
@@ -324,10 +446,11 @@ function check(f){
     else if(key==='geb'){const y=+toISO(v).slice(0,4);if(y<1940||y>new Date().getFullYear()-14)err='Bitte das Geburtsdatum prüfen.';}
     else if(key==='austritt'&&toISO(form.eintritt.value)&&toISO(v)<toISO(form.eintritt.value)) err='Der Austritt liegt vor dem Eintritt.';
   }
+  if(key==='strasse'||key==='gebort')f.classList.toggle('mismatch',!!err&&/nicht gefunden/.test(err)||f.querySelector('.ovr').checked);
   if(warn) warn.textContent = (key==='mail'&&!err&&typo.test(inp.value)) ? 'Bitte prüfen: Die Endung sieht nach einem Tippfehler aus.' : '';
   const show=touched.has(f)||f.dataset.forced;
   f.classList.toggle('bad',!!err&&!!show);
-  f.classList.toggle('ok',!err&&!radios.length&&key!=='confirm'&&key!=='whatsapp');
+  f.classList.toggle('ok',!err&&!radios.length&&key!=='confirm');
   msg.textContent= show?err:'';
   return !err;
 }
@@ -338,11 +461,28 @@ form.addEventListener('change',e=>{const f=e.target.closest('.f');if(f&&f.datase
 form.addEventListener('focusout',e=>{const f=e.target.closest('.f');if(f&&f.dataset.req!==undefined){touched.add(f);check(f)}});
 form.addEventListener('submit',e=>e.preventDefault());
 
+/* Listen befüllen */
+$$('select.countries').forEach(sel=>{const o=(v,t)=>{const e=document.createElement('option');e.value=v;e.textContent=t;sel.appendChild(e)};o('','Bitte wählen');o('DE','Deutschland');if(sel.dataset.extra)o(sel.dataset.extra,sel.dataset.extra);const g=document.createElement('option');g.disabled=true;g.textContent='──────────';sel.appendChild(g);COUNTRIES.forEach(([iso,n])=>{if(iso!=='DE')o(iso,n)})});
+{const sel=form.vorwahl;DIAL.forEach(([iso,c])=>{const e=document.createElement('option');e.value=iso;e.dataset.code=c;e.textContent=`${flag(iso)} +${c}`;sel.appendChild(e)});sel.value='DE'}
+{const sel=form.kasse;const o=(v,t,p)=>{const e=document.createElement('option');e.value=v;e.textContent=t;p.appendChild(e)};o('','Bitte wählen',sel);KASSEN.forEach(([g,list])=>{const og=document.createElement('optgroup');og.label=g;list.forEach(n=>o(n,n,og));sel.appendChild(og)});o('__andere','Andere Krankenkasse …',sel)}
+form.vorwahl.addEventListener('change',()=>recheck('tel'));
+form.anzahl.addEventListener('input',()=>{let d=form.anzahl.value.replace(/\./g,',').replace(/[^\d,]/g,'');const k=d.indexOf(',');if(k>=0)d=d.slice(0,k+1)+d.slice(k+1).replace(/,/g,'').slice(0,1);if(d!==form.anzahl.value)form.anzahl.value=d});
+autocomplete(form.geburtsort,srcGebort);autocomplete(form.ort,srcOrt);autocomplete(form.strasse,srcStrasse);
+form.plz.addEventListener('input',()=>{const d=form.plz.value.replace(/\D/g,'').slice(0,5);if(d!==form.plz.value)form.plz.value=d;$('#ortauto').textContent='';if(d.length===5&&d!==plzState.plz)loadPLZ(d);if(d.length<5)plzState={plz:'',places:null,streets:null}});
+form.ort.addEventListener('input',()=>{delete form.ort.dataset.auto;$('#ortauto').textContent=''});
+$$('.ovr').forEach(c=>c.addEventListener('change',()=>{const f=c.closest('.f');touched.add(f);check(f)}));
+form.lohn.addEventListener('input',()=>{const d=form.lohn.value.replace(/[^\d,.]/g,'');if(d!==form.lohn.value)form.lohn.value=d});
+form.iban.addEventListener('input',async()=>{const c=clean(form.iban.value);const b=$('#bankauto');if(c.length===22&&ibanOk(c)){await loadBLZ();const name=(BLZ&&BLZ[c.slice(4,12)])||BANKS[c.slice(4,12)];if(name&&(!form.bank.value.trim()||form.bank.dataset.auto)){form.bank.value=name;form.bank.dataset.auto=1;b.textContent='Bank wurde anhand der IBAN erkannt.';recheck();const f=form.bank.closest('.f');touched.add(f);check(f)}}else if(form.bank.dataset.auto){form.bank.value='';delete form.bank.dataset.auto;b.textContent=''}});
+form.bank.addEventListener('input',()=>{delete form.bank.dataset.auto;$('#bankauto').textContent=''});
+
 /* IBAN beim Tippen in 4er-Blöcke */
 form.iban.addEventListener('input',()=>{const c=clean(form.iban.value).slice(0,22);const p=c.replace(/(.{4})/g,'$1 ').trim();if(p!==form.iban.value)form.iban.value=p});
 
 function conditional(){
   const kinder=form.kinder.value; $('#anzahlbox').hidden=kinder!=='ja';
+  const kv=form.kv.value; $('#kassebox').hidden=kv!=='gesetzlich';
+  const anders=kv==='privat'||(kv==='gesetzlich'&&form.kasse.value==='__andere'); $('#kasseandersbox').hidden=!anders;
+  $('#kasseandersbox label').firstChild.textContent=kv==='privat'?'Name der privaten Versicherung ':'Name der Krankenkasse (genau wie auf der Karte) ';
   const mini=form.art.value==='Minijob'; $('#rvbox').hidden=!mini;
   $('#rvtext').hidden=form.rv.value!=='ohne RV';
 }
@@ -359,13 +499,16 @@ pad.addEventListener('pointerup',()=>{drawing=false;const f=pad.closest('.f');to
 $('#clearsig').addEventListener('click',()=>{ctx.clearRect(0,0,pad.width,pad.height);signed=false;check(pad.closest('.f'))});
 
 /* ---------- Navigation ---------- */
+let staffT=null;
+document.getElementById('tostaff').addEventListener('click',()=>{const b=document.getElementById('tostaff');if(b.dataset.arm){delete b.dataset.arm;clearTimeout(staffT);show(0);return}b.dataset.arm=1;b.textContent='Nochmal tippen → zur Büro-Seite';staffT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Büro-Seite'},3000)});
 function show(i){
   step=i;pages.forEach((p,k)=>p.classList.toggle('on',k===i));
   $$('#bar b').forEach((b,k)=>b.classList.toggle('on',k<=i));
   $('#stepname').textContent=`Schritt ${i+1} von ${pages.length}: ${pages[i].dataset.name}`;
-  $('#back').style.visibility=i===0||i===pages.length-1?'hidden':'visible';
+  $('#back').style.visibility=i<=1||i===pages.length-1?'hidden':'visible';
+  $('#back').hidden=i===1;$('#tostaff').hidden=i!==1;$('#tostaff').textContent='Büro-Seite';
   $('#nav').hidden=i===pages.length-1;
-  $('#next').textContent=i===pages.length-2?'Absenden':'Weiter';
+  $('#next').textContent=i===0?'An neue Person übergeben':i===pages.length-2?'Absenden':'Weiter';
   $('#navmsg').textContent='';
   window.scrollTo({top:0});
   if(i===pages.length-2) requestAnimationFrame(sizePad);
@@ -388,14 +531,14 @@ function collect(){
   return {
     Vorname:g('vorname'),Name:g("nachname"),Firma:g('firma'),
     Beschaeftigung: mini?`Minijob ${g('rv')}`:'kein Minijob',
-    DigitaleAbrechnung:g('digital'),EMail:g('email'),PLZ:g('plz'),Ort:g('ort'),Strasse:g('strasse'),
+    DigitaleAbrechnung:g('digital'),EMail:g('email'),PLZ:g('plz'),Ort:g('ort'),Strasse:`${g('strasse')} ${g('hnr')}`.trim(),
     Eintritt:g('eintritt'),Austritt:g('austritt'),Geburtsdatum:g('geburtsdatum'),
     Familienstand:g('familienstand'),IBAN:clean(g('iban')).replace(/(.{4})/g,'$1 ').trim(),
-    Kinder:g('kinder')==='ja'?g('anzahl'):'0',Krankenkasse:g('kasse'),SVNummer:clean(g('sv')),
+    Kinder:g('kinder')==='ja'?g('anzahl').replace(/,0$/,''):'0',Krankenkasse:g('kv')==='gesetzlich'&&g('kasse')!=='__andere'?g('kasse'):g('kasseanders'),SVNummer:clean(g('sv')),
     SteuerID:g('steuer').replace(/\D/g,''),Stundenlohn:g('lohn').replace('.',','),Steuerklasse:g('klasse'),
     Konfession:g('konf')==='keine'?'nein':g('konf'),
-    Anrede:g('anrede'),Geburtsname:g('geburtsname'),Geburtsort:g('geburtsort'),Staatsangehoerigkeit:g('staat'),
-    Schulabschluss:g('schule'),Berufsabschluss:g('beruf'),Telefon:g('telefon'),EmpfohlenVon:g('empfohlen'),
+    Anrede:g('anrede'),Geburtsname:g('geburtsname'),Geburtsort:(form.geburtsort._data&&form.geburtsort._data.cc&&form.geburtsort._data.cc!=='DE')?`${g('geburtsort')} (${form.geburtsort._data.country})`:g('geburtsort'),Staatsangehoerigkeit:g('staat')==='staatenlos'?'staatenlos':cname(g('staat')),
+    Schulabschluss:g('schule'),Berufsabschluss:g('beruf'),Telefon:`+${form.vorwahl.selectedOptions[0].dataset.code} ${g('telefon').replace(/\D/g,'').replace(/^0+/,'')}`,EmpfohlenVon:g('empfohlen'),
     WhatsApp:g('whatsapp')==='ja'?'ja':'nein',Bank:g('bank'),Versicherungsart:g('kv'),
     RVBefreiung:mini&&g('rv')==='ohne RV'?'beantragt':'nein',Unterschrieben:new Date().toLocaleString('de-DE'),Datum:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})
   };
@@ -403,11 +546,13 @@ function collect(){
 const LABELS={Vorname:'Vorname',Name:'Nachname',Firma:'Firma',Beschaeftigung:'Beschäftigung',DigitaleAbrechnung:'Digitale Abrechnung',EMail:'E-Mail',PLZ:'PLZ',Ort:'Ort',Strasse:'Straße',Eintritt:'Eintritt',Austritt:'Austritt',Geburtsdatum:'Geburtsdatum',Familienstand:'Familienstand',IBAN:'IBAN',Kinder:'Kinder',Krankenkasse:'Krankenkasse',SVNummer:'SV-Nummer',SteuerID:'Steuer-ID',Stundenlohn:'Stundenlohn (€)',Steuerklasse:'Steuerklasse',Konfession:'Konfession',Anrede:'Anrede',Geburtsname:'Geburtsname',Geburtsort:'Geburtsort',Staatsangehoerigkeit:'Staatsangehörigkeit',Schulabschluss:'Schulabschluss',Berufsabschluss:'Berufsabschluss',Telefon:'Telefon',EmpfohlenVon:'Empfohlen von',WhatsApp:'WhatsApp-Einwilligung',Bank:'Bank',Versicherungsart:'Krankenversicherung',RVBefreiung:'RV-Befreiung',Unterschrieben:'Unterschrieben am'};
 delete LABELS.Datum;
 const csvCell=v=>/[;"\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;
-const toCSV=r=>'﻿'+Object.keys(r).filter(k=>LABELS[k]).map(k=>csvCell(LABELS[k])).join(';')+'\r\n'+Object.keys(r).filter(k=>LABELS[k]).map(k=>csvCell(r[k])).join(';')+'\r\n';
+const HOLGER=[['Gehalt Durchzahler oder MiniJober',r=>''],['Stunden',r=>r.Beschaeftigung.startsWith('Minijob')?'Minijob':'Durchzahler'],['Vorname',r=>r.Vorname],['Name',r=>r.Name],['Firma',r=>r.Firma],['Digitale Abrechnungen',r=>r.DigitaleAbrechnung],['E-Mailadresse',r=>r.EMail],['PLZ',r=>r.PLZ],['Ort',r=>r.Ort],['Straße',r=>r.Strasse],['Eintritt',r=>''],['Austritt',r=>''],['Geburtstdatum',r=>r.Geburtsdatum],['Familienstand',r=>r.Familienstand],['Bankverbindung',r=>r.IBAN],['Kinder',r=>r.Kinder],['Krankenkasse',r=>r.Krankenkasse],['Sozialversicherungsnummer',r=>r.SVNummer],['Steuer-ID',r=>r.SteuerID],['Stundenlohn / Gehalt',r=>{const n=parseFloat((r.Stundenlohn||'').replace(',','.'));return isNaN(n)?'':n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}],['Steuerklasse',r=>r.Steuerklasse],['Konfession',r=>r.Konfession],['Gehaltausgang',r=>'']];
+const toCSV=r=>'﻿'+HOLGER.map(h=>csvCell(h[0])).join(';')+'\r\n'+HOLGER.map(h=>csvCell(String(h[1](r)??''))).join(';')+'\r\n';
+const toTSV=r=>HOLGER.map(h=>String(h[1](r)??'').replace(/[\t\r\n]+/g,' ')).join('\t');
 const baseName=r=>`Neuanmeldung_${r.Name}_${r.Vorname}`.replace(/[^A-Za-z0-9ÄÖÜäöüß _-]/g,'').replace(/\s+/g,'_');
 
 function finish(){
-  record=collect(); {const c=document.createElement('canvas');c.width=pad.width;c.height=pad.height;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(pad,0,0);record._sig=c.toDataURL('image/jpeg',0.9);record._sigRatio=c.height/c.width}
+  record=collect(); {const W=pad.width,H=pad.height,d=ctx.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=0,y1=0;for(let y=0;y<H;y+=2)for(let x=0;x<W;x+=2){if(d[(y*W+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}if(x1<=x0){x0=0;y0=0;x1=W;y1=H}const p=12;x0=Math.max(0,x0-p);y0=Math.max(0,y0-p);x1=Math.min(W,x1+p);y1=Math.min(H,y1+p);const c=document.createElement('canvas');c.width=x1-x0;c.height=y1-y0;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(pad,x0,y0,c.width,c.height,0,0,c.width,c.height);record._sig=c.toDataURL('image/jpeg',0.92);record._sigRatio=c.height/c.width}
   const t=$('#summary'); t.textContent='';
   for(const k of Object.keys(LABELS)){const tr=t.insertRow();tr.insertCell().textContent=LABELS[k];tr.insertCell().textContent=record[k]||'–'}
   $('#status').textContent='';
@@ -419,7 +564,7 @@ function makePDF(r){
   const font=(sz,b)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz)};
   const box=(x,y,on)=>{doc.setLineWidth(.25);doc.rect(x,y-3,3.2,3.2);if(on){doc.setLineWidth(.4);doc.line(x+.5,y-2.5,x+2.7,y-.3);doc.line(x+2.7,y-2.5,x+.5,y-.3);doc.setLineWidth(.25)}};
   const blue=()=>doc.setTextColor(20,40,120), black=()=>doc.setTextColor(0);
-  const sigH=(w)=>w*(r._sigRatio||0.3);
+  const sigFit=(x,yb,mw,mh)=>{const q=r._sigRatio||0.3;let w=mw,h=w*q;if(h>mh){h=mh;w=h/q}try{doc.addImage(r._sig,'JPEG',x,yb-h,w,h)}catch(e){}};
 
   /* ---------- Seite 1 ---------- */
   doc.setDrawColor(0);doc.setLineWidth(.3);doc.rect(164,8,41,43);
@@ -478,7 +623,7 @@ function makePDF(r){
   T(e2,x0,y);y+=e2.length*4+12;
   font(11);T('Ort, Datum',x0,y);T('.'.repeat(48),x0+19,y);blue();T(`Hamburg, ${r.Datum}`,x0+21,y-1);black();
   T('Unterschrift',x0+88,y);T('.'.repeat(44),x0+108,y);
-  try{doc.addImage(r._sig,'JPEG',x0+110,y-15,48,sigH(48))}catch(e){}
+  sigFit(x0+111,y-3,48,13);
   font(10);T('2',182,285);
 
   /* ---------- Seite 3: RV-Befreiung (nur wenn beantragt) ---------- */
@@ -495,7 +640,7 @@ function makePDF(r){
     T(r.Name,...P(118,176));T(r.Vorname,...P(118,221));
     const sv=r.SVNummer||'';for(let i=0;i<12;i++){const [cx,cy]=P(250+i*28.35+14,274);T(sv[i]||'',cx,cy,{align:'center'})}
     font(11);T(`Hamburg, ${r.Datum}`,...P(42,550));
-    try{const [sx,sy]=P(480,488);doc.addImage(r._sig,'JPEG',sx,sy,44,sigH(44))}catch(e){}
+    {const [sx,sy]=P(475,550);sigFit(sx,sy,(880-475)*s,13)}
     black();font(10);T('3',182,285);
   }
   return doc.output();
@@ -520,7 +665,7 @@ async function save(kind){
 }
 $('#savepdf').addEventListener('click',()=>save('pdf'));
 $('#savecsv').addEventListener('click',()=>save('csv'));
-$('#copycsv').addEventListener('click',async()=>{try{const r={...record};delete r._sig;await navigator.clipboard.writeText(toCSV(r).slice(1));$('#status').textContent='Zeile kopiert.'}catch(e){$('#status').textContent='Kopieren nicht möglich.'}});
+$('#copycsv').addEventListener('click',async()=>{try{const r={...record};delete r._sig;await navigator.clipboard.writeText(toTSV(r));$('#status').textContent='Zeile kopiert – in Numbers in Spalte A der neuen Zeile einfügen.'}catch(e){$('#status').textContent='Kopieren nicht möglich.'}});
 
 $('#edit').addEventListener('click',()=>{
   $('#savepdf').textContent='PDF speichern';$('#savecsv').textContent='Tabellenzeile speichern';$('#status').textContent='';
@@ -531,7 +676,7 @@ $('#reset').addEventListener('click',()=>{
   const b=$('#reset');
   if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Wirklich leeren? Nochmal tippen';clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove('armed');b.textContent='Bogen leeren für nächste Person'},4000);return}
   clearTimeout(armT);b.classList.remove('armed');b.textContent='Bogen leeren für nächste Person';
-  HTMLFormElement.prototype.reset.call(form);record=null;signed=false;touched=new Set();
+  HTMLFormElement.prototype.reset.call(form);record=null;plzState={plz:'',places:null,streets:null};['geburtsort','ort','strasse'].forEach(n=>{delete form[n].dataset.picked;form[n]._data={};form[n]._q=null;form[n]._items=null});form.vorwahl.value='DE';delete form.bank.dataset.auto;delete form.ort.dataset.auto;$('#bankauto').textContent='';$('#ortauto').textContent='';$$('.f').forEach(f=>f.classList.remove('mismatch'));signed=false;touched=new Set();
   ctx.clearRect(0,0,pad.width,pad.height);
   $$('.f').forEach(f=>{f.classList.remove('bad','ok');delete f.dataset.forced;const m=f.querySelector('.msg');if(m)m.textContent=''});
   $('#savepdf').textContent='PDF speichern';$('#savecsv').textContent='Tabellenzeile speichern';
