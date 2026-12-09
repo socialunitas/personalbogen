@@ -18,6 +18,7 @@
    COLOUR and TYPE: Logo-Farben Hellblau #85d3e6, Stahlblau #3a78ad, Navy #141a33; Montserrat + Nunito Sans
    LAYOUT: eine Spalte bis 820px, große Touch-Ziele fürs iPad */
 :root{color-scheme:light dark;--bg:light-dark(#eef4f8,#0f1626);--panel:light-dark(#fff,#17213a);--ink:light-dark(#141a33,#e9f0f7);--mute:light-dark(#56627a,#9fb0c6);--line:light-dark(#cfdbe6,#2c3a57);--acc:#3a78ad;--sky:#85d3e6;--bad:#d1242f;--ok:#1f8a4c;--badbg:light-dark(#fdecec,#3a1416);--okbg:light-dark(#eaf6ef,#12291c)}
+:root,:root[data-theme]{color-scheme:light!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
@@ -649,7 +650,9 @@ function makePDF(r){
 let downloads=null;
 (async()=>{try{downloads=await window.claude?.use?.('downloads')}catch(e){downloads=null}})();
 function plainDownload(blob,filename){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();
+  // als Download erzwingen (iPad öffnet PDFs sonst in einer Vorschau-Seite)
+  const dl=new Blob([blob],{type:'application/octet-stream'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(dl);a.download=filename;a.rel='noopener';document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
 }
 async function save(kind){
