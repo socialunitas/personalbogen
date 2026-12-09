@@ -502,7 +502,7 @@ $('#clearsig').addEventListener('click',()=>{ctx.clearRect(0,0,pad.width,pad.hei
 let staffT=null;
 document.getElementById('tostaff').addEventListener('click',()=>{const b=document.getElementById('tostaff');if(b.dataset.arm){delete b.dataset.arm;clearTimeout(staffT);show(0);return}b.dataset.arm=1;b.textContent='Nochmal tippen → zur Büro-Seite';staffT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Büro-Seite'},3000)});
 function show(i){
-  step=i;pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  step=i;pages.forEach((p,k)=>p.classList.toggle('on',k===i));if(typeof saveState==='function')saveState();
   $$('#bar b').forEach((b,k)=>b.classList.toggle('on',k<=i));
   $('#stepname').textContent=`Schritt ${i+1} von ${pages.length}: ${pages[i].dataset.name}`;
   $('#back').style.visibility=i<=1||i===pages.length-1?'hidden':'visible';
@@ -680,10 +680,34 @@ $('#reset').addEventListener('click',()=>{
   ctx.clearRect(0,0,pad.width,pad.height);
   $$('.f').forEach(f=>{f.classList.remove('bad','ok');delete f.dataset.forced;const m=f.querySelector('.msg');if(m)m.textContent=''});
   $('#savepdf').textContent='PDF speichern';$('#savecsv').textContent='Tabellenzeile speichern';
-  conditional();show(0);
+  conditional();show(0);clearState();
 });
 
-conditional(); show(0);
+
+/* ---------- Zwischenspeicher (nur auf diesem Gerät) ---------- */
+const STORE='pb_entwurf';let saveT=null,restoring=false;
+function saveState(){if(restoring)return;clearTimeout(saveT);saveT=setTimeout(()=>{try{
+  const v={};for(const el of form.elements){if(!el.name&&!el.id)continue;if(el.type==='radio'){if(el.checked)v['r:'+el.name]=el.value}else if(el.type==='checkbox')v['c:'+(el.id||el.name)]=el.checked;else if(el.tagName!=='BUTTON')v['v:'+(el.id||el.name)]=el.value}
+  const ac={};['geburtsort','ort','strasse'].forEach(n=>{ac[n]={p:form[n].dataset.picked||'',d:form[n]._data||{}}});
+  localStorage.setItem(STORE,JSON.stringify({v,ac,step,sig:signed?pad.toDataURL('image/png'):null,t:Date.now()}))}catch(e){}},300)}
+function clearState(){try{localStorage.removeItem(STORE)}catch(e){}}
+function restoreState(){let st;try{st=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){st=null}
+  if(!st||Date.now()-st.t>12*3600*1000){clearState();return false}
+  restoring=true;
+  for(const [k,val] of Object.entries(st.v)){const t=k.slice(0,2),n=k.slice(2);
+    if(t==='r:'){const el=form.querySelector(`input[type=radio][name="${n}"][value="${CSS.escape(val)}"]`);if(el)el.checked=true}
+    else{const el=document.getElementById(n)||form.elements[n];if(!el||el.length&&!el.tagName)continue;if(t==='c:')el.checked=val;else el.value=val}}
+  for(const [n,a] of Object.entries(st.ac||{})){if(a.p)form[n].dataset.picked=a.p;form[n]._data=a.d||{}}
+  if(form.plz.value.length===5)loadPLZ(form.plz.value);
+  conditional();
+  if(st.sig){const img=new Image();img.onload=()=>{const draw=()=>{if(!pad.getBoundingClientRect().width){setTimeout(draw,200);return}ctx.clearRect(0,0,pad.width,pad.height);ctx.drawImage(img,0,0,pad.width/2,pad.height/2);signed=true};draw()};img.src=st.sig}
+  $$('.f[data-req]').forEach(f=>{const i=f.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');if(i&&i.value){touched.add(f);check(f)}});
+  restoring=false;
+  const target=Math.min(st.step||0,pages.length-1);
+  if(target===pages.length-1){show(pages.length-2);setTimeout(()=>{if(signed){finish();show(pages.length-1)}},400)}else show(target);
+  return true}
+form.addEventListener('input',saveState);form.addEventListener('change',saveState);pad.addEventListener('pointerup',saveState);$('#clearsig').addEventListener('click',saveState);
+if(!restoreState()){conditional(); show(0);}
 window.__pb={makePDF,toCSV,get record(){return record}};
 }
 </script>
