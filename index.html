@@ -17,11 +17,11 @@
    PICTURE: das Formular selbst, oben ein Band mit Logo und Fortschritt
    COLOUR and TYPE: Logo-Farben Hellblau #85d3e6, Stahlblau #3a78ad, Navy #141a33; Montserrat + Nunito Sans
    LAYOUT: eine Spalte bis 820px, große Touch-Ziele fürs iPad */
-:root{color-scheme:light dark;--bg:light-dark(#eef4f8,#0f1626);--panel:light-dark(#fff,#17213a);--ink:light-dark(#141a33,#e9f0f7);--mute:light-dark(#56627a,#9fb0c6);--line:light-dark(#cfdbe6,#2c3a57);--acc:#3a78ad;--sky:#85d3e6;--bad:#d1242f;--ok:#1f8a4c;--badbg:light-dark(#fdecec,#3a1416);--okbg:light-dark(#eaf6ef,#12291c)}
+:root{color-scheme:light dark;--bg:light-dark(#eef4f8,#0f1626);--panel:light-dark(#fbfdfe,#17213a);--ink:light-dark(#141a33,#e9f0f7);--mute:light-dark(#56627a,#9fb0c6);--line:light-dark(#cfdbe6,#2c3a57);--acc:#3a78ad;--sky:#85d3e6;--bad:#d1242f;--ok:#1f8a4c;--badbg:light-dark(#fdecec,#3a1416);--okbg:light-dark(#eaf6ef,#12291c)}
 :root,:root[data-theme]{color-scheme:light!important}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 520px at 105% -5%,rgba(133,211,230,.38),transparent 62%),radial-gradient(800px 560px at -15% 108%,rgba(58,120,173,.16),transparent 60%),linear-gradient(180deg,#edf5f9 0%,#e5eff5 100%) fixed;background-attachment:fixed;color:var(--ink);font:17px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -48,7 +48,8 @@ h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;text-wrap:b
 </header></div>
 
 <style>
-main{max-width:820px;margin:auto;padding:0 max(5vw,16px) 120px}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:170px;z-index:-1;pointer-events:none;opacity:.55;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 170' preserveAspectRatio='none'%3E%3Cpath d='M0 90 C 240 40 480 140 720 96 S 1200 40 1440 80 V170 H0Z' fill='%2385d3e6' fill-opacity='.35'/%3E%3Cpath d='M0 120 C 300 80 520 165 820 126 S 1260 90 1440 118 V170 H0Z' fill='%233a78ad' fill-opacity='.14'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+main{position:relative;max-width:820px;margin:auto;padding:0 max(5vw,16px) 120px}
 section.pg{display:none;background:var(--panel);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px rgba(20,26,51,.08);border-top:4px solid var(--sky)}
 section.pg.on{display:block}
 section.pg h2{font-size:24px;margin-bottom:4px;color:var(--ink)}
@@ -154,7 +155,7 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
     <div class="f"><label for="beruf">Berufsabschluss</label><input type="text" id="beruf" name="beruf" placeholder="z. B. Erzieherin, keiner"><div class="msg"></div></div>
     <div class="f full" data-req data-check="tel"><label for="telefon">Handynummer <i>*</i></label>
       <div class="phone"><select id="vorwahl" name="vorwahl" aria-label="Ländervorwahl"></select><input type="tel" id="telefon" name="telefon" inputmode="tel" placeholder="z. B. 0151 23456789"></div><div class="msg"></div></div>
-    <div class="f full" data-req data-check="mail"><label for="email">E-Mail <i>*</i></label><input type="email" id="email" name="email" inputmode="email" autocapitalize="off" spellcheck="false"><div class="msg"></div><div class="warn"></div></div>
+    <div class="f full" data-req data-check="mail"><label for="email">E-Mail <i>*</i></label><input type="email" id="email" name="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="z. B. name@gmail.com"><div class="msg"></div><button type="button" class="mini" id="mailfix" hidden style="margin-top:6px"></button><div class="warn"></div></div>
     <div class="f full"><label for="empfohlen">Empfohlen von</label><input type="text" id="empfohlen" name="empfohlen"><div class="msg"></div></div>
     <div class="f full" data-req><span class="lab">WhatsApp <i>*</i></span>
       <p class="hint" style="margin:0 0 8px">Darf Social Unitas Ihre Telefonnummer zur Kontaktaufnahme über WhatsApp verwenden? Dabei können Daten an WhatsApp übermittelt werden.</p>
@@ -177,7 +178,7 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
     <div class="f full" data-req><span class="lab">Krankenversicherung <i>*</i></span>
       <div class="opts"><label><input type="radio" name="kv" value="gesetzlich">gesetzlich</label><label><input type="radio" name="kv" value="privat">privat</label></div><div class="msg"></div></div>
     <div class="f full" data-req id="kassebox" hidden><label for="kasse">Krankenkasse <i>*</i></label><select id="kasse" name="kasse"></select><div class="msg"></div>
-      <p class="hint" style="margin:6px 0 0">Tipp: Der genaue Name steht auf der Versichertenkarte, z. B. „AOK Rheinland/Hamburg“ statt nur „AOK“.</p></div>
+      <p class="hint" style="margin:6px 0 0">Tipp: Schau auf deine Versichertenkarte – dort steht genau, welche Krankenkasse es ist, z. B. „AOK Rheinland/Hamburg“.</p></div>
     <div class="f full" data-req id="kasseandersbox" hidden><label for="kasseanders">Name der Krankenkasse / Versicherung <i>*</i></label><input type="text" id="kasseanders" name="kasseanders"><div class="msg"></div></div>
     <div class="f" data-req data-check="sv"><label for="sv">Sozialversicherungsnummer <i>*</i></label><input type="text" id="sv" name="sv" autocapitalize="characters" spellcheck="false" maxlength="15" placeholder="12 Zeichen, z. B. 12345678A123"><div class="msg"></div></div>
     <div class="f" data-req data-check="steuer"><label for="steuer">Steuer-ID <i>*</i></label><input type="text" id="steuer" name="steuer" inputmode="numeric" maxlength="14" placeholder="11 Ziffern"><div class="msg"></div></div>
@@ -220,16 +221,30 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
 .endrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
 .mini{font:inherit;font-size:13px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
 .mini.armed{color:#fff;background:var(--bad);border-color:var(--bad)}
+.thanks{text-align:center;padding:26px 6px 10px}
+.thanks h2{margin:14px 0 6px}
+.thanks .hint{font-size:19px;max-width:520px;margin:0 auto}
+.tick svg{width:86px;height:86px;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tick circle{stroke:var(--sky);stroke-dasharray:151;stroke-dashoffset:151;animation:dr .7s ease forwards}
+.tick path{stroke:var(--acc);stroke-dasharray:40;stroke-dashoffset:40;animation:dr .45s .55s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.unlockrow{display:flex;justify-content:flex-end;margin:18px 0 8px}
+.unlockrow .mini.armed{background:var(--acc);border-color:var(--acc)}
 </style>
-<section class="pg done" data-name="Speichern">
-  <h2>Vielen Dank!</h2>
-  <p class="hint" id="donehint">Bitte gib das iPad jetzt zurück ans Büro.</p>
-  <div class="office">
+<section class="pg done" data-name="Fertig">
+  <div class="thanks">
+    <div class="tick"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+    <h2 id="thankshead">Vielen Dank!</h2>
+    <p class="hint">Du bist fertig. Bitte hab einen Moment Geduld – eine Kollegin oder ein Kollege kommt gleich zu dir.</p>
+  </div>
+  <div class="unlockrow"><button type="button" class="mini" id="unlock">Büro</button></div>
+  <div class="office" id="office" hidden>
     <h3>Für das Büro</h3>
     <p style="margin:0 0 6px;font-size:15px">Speichere beide Dateien im iCloud-Ordner „Neuanmeldungen“. Danach den Bogen leeren.</p>
     <div class="saverow">
       <button type="button" class="btn" id="savepdf">PDF speichern</button>
       <button type="button" class="btn" id="savecsv">Tabellenzeile speichern</button>
+      <button type="button" class="btn ghost" id="printpdf">Drucken</button>
       <button type="button" class="btn ghost" id="copycsv" hidden>Zeile kopieren</button>
     </div>
     <div class="status" id="status"></div>
@@ -414,7 +429,20 @@ function autocomplete(inp,source){
 const acBad=inp=>!inp.dataset.picked&&inp._svc===true&&inp._q===inp.value.trim()&&!(inp._items||[]).some(it=>norm(it.value)===norm(inp.value));
 function recheck(...keys){keys.forEach(k=>{const f=document.querySelector(`.f[data-check="${k}"]`);if(f&&(touched.has(f)||f.dataset.forced))check(f)})}
 
-const typo=/@(gmall|gmial|gmai|gamil|gnail|smail)\.|outloo[kx]?x|\.(con|cam|cm|de\.de)$|hotmial|icould/i;
+const typo=/(?!)/;
+const MAILFIX={'gmial.com':'gmail.com','gmal.com':'gmail.com','gmai.com':'gmail.com','gamil.com':'gmail.com','gnail.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmail.cm':'gmail.com','gmail.de':'gmail.com','gmail.om':'gmail.com','gmx.d':'gmx.de','gmx.con':'gmx.net','web.com':'web.de','wed.de':'web.de','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hotmail.con':'hotmail.com','hotmail.co':'hotmail.com','hotmial.de':'hotmail.de','outlok.com':'outlook.com','outlok.de':'outlook.de','outlook.con':'outlook.com','icloud.de':'icloud.com','iclod.com':'icloud.com','icould.com':'icloud.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com','yahoo.con':'yahoo.com','t-onlin.de':'t-online.de','tonline.de':'t-online.de','googlemail.de':'googlemail.com','live.con':'live.com'};
+const TLDS=new Set('de com net org eu info at ch nl be fr it es pl tr uk io me co biz email online hamburg berlin ru ua ba rs hr gr ro bg cz sk hu dk se no fi lt lv ee lu pt ie us ca edu gov app dev ae sa eg ma tn sy iq ir af in pk cn jp kr br mx ar au nz za ng gh ke world one site'.split(' '));
+let mailState={dom:'',ok:null};
+async function checkMailDomain(dom){
+  if(mailState.dom===dom&&mailState.ok!==null)return;
+  mailState={dom,ok:null};
+  const q=async u=>{const j=await getJSON(u,5000);if(!j)throw 0;return j};
+  let j=null;
+  try{j=await q(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(dom)}&type=MX&ct=application/dns-json`)}catch(e){try{j=await q(`https://dns.google/resolve?name=${encodeURIComponent(dom)}&type=MX`)}catch(e2){j=null}}
+  if(mailState.dom!==dom)return;
+  mailState.ok=j?(j.Status===0&&(j.Answer||[]).some(a=>a.type===15)):null;
+  recheck('mail');
+}
 function toISO(v){const m=/^(\d{2})\.(\d{2})\.(\d{4})$/.exec((v||'').trim());if(!m)return'';const d=+m[1],mo=+m[2],y=+m[3];const dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return'';return`${m[3]}-${m[2]}-${m[1]}`}
 const gebDate=()=>toISO(form.geburtsdatum.value); // yyyy-mm-dd
 document.querySelectorAll('input.dt').forEach(el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').slice(0,8);let o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,4);if(d.length>4)o+='.'+d.slice(4);if(o!==el.value)el.value=o}));
@@ -439,7 +467,13 @@ function check(f){
     else if(key==='gebort'&&acBad(inp)&&!f.querySelector('.ovr').checked) err='Diesen Ort haben wir nicht gefunden. Bitte aus der Liste antippen oder Schreibweise prüfen.';
     else if(key==='anzahl'&&!(/^\d{1,2}([,.][05])?$/.test(v)&&parseFloat(v.replace(',','.'))>=0.5&&parseFloat(v.replace(',','.'))<=20)) err='Bitte eine Zahl in halben Schritten eingeben, z. B. 1, 1,5 oder 0,5.';
     else if(key==='tel'){const n=v.replace(/\D/g,'').replace(/^0+/,'');const de=form.vorwahl.value==='DE';if(/[^\d\s\/()+-]/.test(v))err='Bitte nur Ziffern eingeben.';else if(n.length<(de?9:6))err='Die Nummer ist zu kurz.';else if(n.length>(de?12:14))err='Die Nummer ist zu lang.';}
-    else if(key==='mail'&&!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) err='Bitte eine gültige E-Mail-Adresse eingeben.';
+    else if(key==='mail'){const m=v.toLowerCase().match(/^([a-z0-9._%+-]+)@([a-z0-9-]+(\.[a-z0-9-]+)*\.([a-z]{2,}))$/);
+      $('#mailfix').hidden=true;
+      if(!m||/\.\.|^\.|\.@/.test(v))err='Bitte eine echte E-Mail-Adresse eingeben, z. B. name@gmail.com.';
+      else if(MAILFIX[m[2]]){err=`Tippfehler? Meintest du ${m[1]}@${MAILFIX[m[2]]}?`;const b=$('#mailfix');b.textContent=`Ja, ${m[1]}@${MAILFIX[m[2]]} übernehmen`;b.dataset.v=`${m[1]}@${MAILFIX[m[2]]}`;b.hidden=false}
+      else if(!TLDS.has(m[4]))err=`Die Endung „.${m[4]}“ gibt es so nicht. Bitte prüfen (z. B. .de oder .com).`;
+      else if(mailState.dom===m[2]&&mailState.ok===false)err=`Die Adresse „@${m[2]}“ kann keine E-Mails empfangen. Bitte prüfen.`;
+      else if(mailState.dom!==m[2])checkMailDomain(m[2]);}
     else if(key==='iban'){const c=clean(v);if(!c.startsWith('DE'))err='Die IBAN muss mit DE beginnen.';else if(c.length!==22)err=`Eine deutsche IBAN hat 22 Zeichen – hier sind es ${c.length}.`;else if(!ibanOk(c))err='Die IBAN ist nicht gültig. Bitte jede Ziffer mit der Bankkarte vergleichen.';}
     else if(key==='sv'){const c=clean(v);if(c.length!==12)err=`Die SV-Nummer hat 12 Zeichen – hier sind es ${c.length}.`;else if(!/^\d{8}[A-Z]\d{3}$/.test(c))err='Format: 8 Ziffern, 1 Buchstabe, 3 Ziffern.';else if(!svOk(c))err='Die SV-Nummer ist nicht gültig. Bitte mit dem SV-Ausweis vergleichen.';else{const g=gebDate();if(g){const [y,m,d]=g.split('-');if(c.slice(2,8)!==d+m+y.slice(2))err='Das Geburtsdatum in der SV-Nummer passt nicht zum angegebenen Geburtsdatum.';}}}
     else if(key==='steuer'){const c=v.replace(/\D/g,'');if(c.length!==11)err=`Die Steuer-ID hat 11 Ziffern – hier sind es ${c.length}.`;else if(!steuerOk(c))err='Die Steuer-ID ist nicht gültig. Bitte mit dem Brief vom Finanzamt vergleichen.';}
@@ -508,7 +542,8 @@ function show(i){
   $('#stepname').textContent=`Schritt ${i+1} von ${pages.length}: ${pages[i].dataset.name}`;
   $('#back').style.visibility=i<=1||i===pages.length-1?'hidden':'visible';
   $('#back').hidden=i===1;$('#tostaff').hidden=i!==1;$('#tostaff').textContent='Büro-Seite';
-  $('#nav').hidden=i===pages.length-1;
+  $('#nav').hidden=i===pages.length-1;$('#office').hidden=true;$('#unlock').textContent='Büro';$('#unlock').classList.remove('armed');
+  if(i===pages.length-1&&record)$('#thankshead').textContent=`Vielen Dank, ${record.Vorname.split(' ')[0]}!`;
   $('#next').textContent=i===0?'An neue Person übergeben':i===pages.length-2?'Absenden':'Weiter';
   $('#navmsg').textContent='';
   window.scrollTo({top:0});
@@ -519,7 +554,7 @@ $('#next').addEventListener('click',()=>{
   const req=visibleReq(pages[step]);let first=null;
   req.forEach(f=>{f.dataset.forced=1;touched.add(f);if(!check(f)&&!first)first=f});
   if(first){$('#navmsg').textContent='Bitte die rot markierten Felder prüfen.';first.scrollIntoView({block:'center',behavior:'smooth'});return}
-  if(step===pages.length-2) finish();
+  if(step===pages.length-2){finish();notifyOffice();}
   show(step+1);
 });
 
@@ -667,6 +702,19 @@ async function save(kind){
   }catch(e){st.textContent='Nicht gespeichert. Bitte noch einmal tippen.'}
 }
 $('#savepdf').addEventListener('click',()=>save('pdf'));
+$('#mailfix').addEventListener('click',()=>{const b=$('#mailfix');form.email.value=b.dataset.v;b.hidden=true;const f=form.email.closest('.f');touched.add(f);check(f);saveState()});
+let unlockT=null;
+$('#unlock').addEventListener('click',()=>{const b=$('#unlock');if(!$('#office').hidden){$('#office').hidden=true;b.textContent='Büro';return}
+  if(b.classList.contains('armed')){clearTimeout(unlockT);b.classList.remove('armed');$('#office').hidden=false;b.textContent='Büro-Bereich schließen';$('#office').scrollIntoView({behavior:'smooth',block:'start'});return}
+  b.classList.add('armed');b.textContent='Nochmal tippen → Büro-Bereich';unlockT=setTimeout(()=>{b.classList.remove('armed');b.textContent='Büro'},3000)});
+$('#printpdf').addEventListener('click',()=>{if(!record)return;const w=window.open(URL.createObjectURL(new Blob([makePDF(record)],{type:'application/pdf'})),'_blank');if(!w)$('#status').textContent='Bitte Pop-ups erlauben, um zu drucken.';else $('#status').textContent='PDF geöffnet – dort über „Teilen“ → „Drucken“.'});
+/* Benachrichtigung ans Büro (ohne persönliche Daten) */
+const NTFY_TOPIC='socialunitas-pb-587e425996';
+let notified=false;
+function notifyOffice(){if(notified||!NTFY_TOPIC)return;notified=true;
+  const firma=(form.querySelector('input[name=firma]:checked')||{}).value||'';
+  const u=`https://ntfy.sh/${NTFY_TOPIC}?title=${encodeURIComponent('Personalbogen fertig')}&tags=clipboard&priority=4`;
+  fetch(u,{method:'POST',body:`Eine neue Person hat den Personalbogen am iPad abgeschlossen${firma?' (Firma '+firma+')':''}. Bitte zum iPad kommen.`}).catch(()=>{notified=false})}
 $('#savecsv').addEventListener('click',()=>save('csv'));
 $('#copycsv').addEventListener('click',async()=>{try{const r={...record};delete r._sig;await navigator.clipboard.writeText(toTSV(r));$('#status').textContent='Zeile kopiert – in Numbers in Spalte A der neuen Zeile einfügen.'}catch(e){$('#status').textContent='Kopieren nicht möglich.'}});
 
@@ -683,7 +731,7 @@ $('#reset').addEventListener('click',()=>{
   ctx.clearRect(0,0,pad.width,pad.height);
   $$('.f').forEach(f=>{f.classList.remove('bad','ok');delete f.dataset.forced;const m=f.querySelector('.msg');if(m)m.textContent=''});
   $('#savepdf').textContent='PDF speichern';$('#savecsv').textContent='Tabellenzeile speichern';
-  conditional();show(0);clearState();
+  conditional();notified=false;mailState={dom:'',ok:null};show(0);clearState();
 });
 
 
@@ -711,7 +759,7 @@ function restoreState(){let st;try{st=JSON.parse(localStorage.getItem(STORE)||'n
   return true}
 form.addEventListener('input',saveState);form.addEventListener('change',saveState);pad.addEventListener('pointerup',saveState);$('#clearsig').addEventListener('click',saveState);
 if(!restoreState()){conditional(); show(0);}
-window.__pb={makePDF,toCSV,get record(){return record}};
+window.__pb={makePDF,toCSV,notifyOffice:()=>notifyOffice(),get mail(){return mailState},get record(){return record}};
 }
 </script>
 </body>
