@@ -110,7 +110,11 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
         <label><input type="radio" name="art" value="Minijob">Minijob</label>
         <label><input type="radio" name="art" value="kein Minijob">Kein Minijob</label>
       </div><div class="msg"></div></div>
-    <div class="f" data-check="lohnopt"><label for="lohn">Stundenlohn in € <span style="font-weight:400;color:#b9c8dc">(freiwillig)</span></label><input type="text" id="lohn" name="lohn" inputmode="decimal" placeholder="z. B. 18,00"><div class="msg"></div></div>
+    <div class="f" data-check="lohnopt"><label for="lohn">Stundenlohn in € <span style="font-weight:400;color:#b9c8dc">(optional)</span></label><input type="text" id="lohn" name="lohn" inputmode="decimal" placeholder="z. B. 18,00"><div class="msg"></div></div>
+    <div class="row2">
+    <div class="f" data-check="eintritt"><label for="eintritt">Eintritt <span style="font-weight:400;color:#b9c8dc">(optional)</span></label><input type="text" class="dt" id="eintritt" name="eintritt" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"><div class="msg"></div></div>
+    <div class="f" data-check="austritt"><label for="austritt">Austritt <span style="font-weight:400;color:#b9c8dc">(optional)</span></label><input type="text" class="dt" id="austritt" name="austritt" inputmode="numeric" maxlength="10" placeholder="unbefristet"><div class="msg"></div></div>
+    </div>
   </div>
   <div class="handover">Danach auf <b>„An neue Person übergeben“</b> tippen und das iPad weitergeben.</div>
 </section>
@@ -220,6 +224,7 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
 .status{font-size:15px;margin-top:10px}
 .endrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px}
 .mini{font:inherit;font-size:13px;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:36px;cursor:pointer}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:560px){.row2{grid-template-columns:1fr}}
 .mini.armed{color:#fff;background:var(--bad);border-color:var(--bad)}
 .thanks{text-align:center;padding:26px 6px 10px}
 .thanks h2{margin:14px 0 6px}
@@ -456,7 +461,7 @@ function check(f){
   else if(key==='sig'){ if(!signed) err='Bitte unterschreiben.'; }
   else {
     const v=(inp.value||'').trim();
-    if(!v) err='Pflichtfeld – bitte ausfüllen.';
+    if(!v) err=f.dataset.req!==undefined?'Pflichtfeld – bitte ausfüllen.':'';
     else if(inp.classList.contains('dt')&&!toISO(v)) err='Bitte als TT.MM.JJJJ eingeben, z. B. 01.01.1990.';
     else if(key==='plz'&&!/^\d{5}$/.test(v)) err='Die PLZ hat genau 5 Ziffern.';
     else if(key==='plz'&&plzState.plz===v&&plzState.places&&!plzState.places.length) err='Diese PLZ gibt es nicht. Bitte prüfen.';
@@ -479,21 +484,22 @@ function check(f){
     else if(key==='steuer'){const c=v.replace(/\D/g,'');if(c.length!==11)err=`Die Steuer-ID hat 11 Ziffern – hier sind es ${c.length}.`;else if(!steuerOk(c))err='Die Steuer-ID ist nicht gültig. Bitte mit dem Brief vom Finanzamt vergleichen.';}
     else if(key==='lohn'&&!(parseFloat(v.replace(',','.'))>0)) err='Bitte einen Betrag eingeben, z. B. 18,00.';
     else if(key==='geb'){const y=+toISO(v).slice(0,4);if(y<1940||y>new Date().getFullYear()-14)err='Bitte das Geburtsdatum prüfen.';}
-    else if(key==='austritt'&&toISO(form.eintritt.value)&&toISO(v)<toISO(form.eintritt.value)) err='Der Austritt liegt vor dem Eintritt.';
+    else if((key==='eintritt'||key==='austritt')&&v&&!toISO(v)) err='Bitte als TT.MM.JJJJ eingeben, z. B. 01.01.2027.';
+    else if(key==='austritt'&&v&&toISO(form.eintritt.value)&&toISO(v)<toISO(form.eintritt.value)) err='Der Austritt liegt vor dem Eintritt.';
   }
   if(key==='strasse'||key==='gebort')f.classList.toggle('mismatch',!!err&&/nicht gefunden/.test(err)||f.querySelector('.ovr').checked);
   if(warn) warn.textContent = (key==='mail'&&!err&&typo.test(inp.value)) ? 'Bitte prüfen: Die Endung sieht nach einem Tippfehler aus.' : '';
   const show=touched.has(f)||f.dataset.forced;
   f.classList.toggle('bad',!!err&&!!show);
-  f.classList.toggle('ok',!err&&!radios.length&&key!=='confirm');
+  f.classList.toggle('ok',!err&&!radios.length&&key!=='confirm'&&!(inp&&!radios.length&&f.dataset.req===undefined&&!(inp.value||'').trim()));
   msg.textContent= show?err:'';
   return !err;
 }
-const visibleReq=pg=>[...pg.querySelectorAll('.f[data-req]')].filter(f=>!f.closest('[hidden]')&&!f.hidden);
+const visibleReq=pg=>[...pg.querySelectorAll('.f[data-req],.f[data-check]')].filter(f=>!f.closest('[hidden]')&&!f.hidden);
 
-form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&f.dataset.req!==undefined){touched.add(f);check(f)}conditional()});
-form.addEventListener('change',e=>{const f=e.target.closest('.f');if(f&&f.dataset.req!==undefined){touched.add(f);check(f)}conditional()});
-form.addEventListener('focusout',e=>{const f=e.target.closest('.f');if(f&&f.dataset.req!==undefined){touched.add(f);check(f)}});
+form.addEventListener('input',e=>{const f=e.target.closest('.f');if(f&&(f.dataset.req!==undefined||f.dataset.check)){touched.add(f);check(f)}conditional()});
+form.addEventListener('change',e=>{const f=e.target.closest('.f');if(f&&(f.dataset.req!==undefined||f.dataset.check)){touched.add(f);check(f)}conditional()});
+form.addEventListener('focusout',e=>{const f=e.target.closest('.f');if(f&&(f.dataset.req!==undefined||f.dataset.check)){touched.add(f);check(f)}});
 form.addEventListener('submit',e=>e.preventDefault());
 
 /* Listen befüllen */
@@ -582,7 +588,7 @@ function collect(){
 const LABELS={Vorname:'Vorname',Name:'Nachname',Firma:'Firma',Beschaeftigung:'Beschäftigung',DigitaleAbrechnung:'Digitale Abrechnung',EMail:'E-Mail',PLZ:'PLZ',Ort:'Ort',Strasse:'Straße',Eintritt:'Eintritt',Austritt:'Austritt',Geburtsdatum:'Geburtsdatum',Familienstand:'Familienstand',IBAN:'IBAN',Kinder:'Kinder',Krankenkasse:'Krankenkasse',SVNummer:'SV-Nummer',SteuerID:'Steuer-ID',Stundenlohn:'Stundenlohn (€)',Steuerklasse:'Steuerklasse',Konfession:'Konfession',Anrede:'Anrede',Geburtsname:'Geburtsname',Geburtsort:'Geburtsort',Staatsangehoerigkeit:'Staatsangehörigkeit',Schulabschluss:'Schulabschluss',Berufsabschluss:'Berufsabschluss',Telefon:'Telefon',EmpfohlenVon:'Empfohlen von',WhatsApp:'WhatsApp-Einwilligung',Bank:'Bank',Versicherungsart:'Krankenversicherung',RVBefreiung:'RV-Befreiung',Unterschrieben:'Unterschrieben am'};
 delete LABELS.Datum;
 const csvCell=v=>/[;"\n]/.test(v)?`"${String(v).replace(/"/g,'""')}"`:v;
-const HOLGER=[['Gehalt Durchzahler oder MiniJober',r=>''],['Stunden',r=>r.Beschaeftigung.startsWith('Minijob')?'Minijob':'Durchzahler'],['Vorname',r=>r.Vorname],['Name',r=>r.Name],['Firma',r=>r.Firma],['Digitale Abrechnungen',r=>r.DigitaleAbrechnung],['E-Mailadresse',r=>r.EMail],['PLZ',r=>r.PLZ],['Ort',r=>r.Ort],['Straße',r=>r.Strasse],['Eintritt',r=>''],['Austritt',r=>''],['Geburtstdatum',r=>r.Geburtsdatum],['Familienstand',r=>r.Familienstand],['Bankverbindung',r=>r.IBAN],['Kinder',r=>r.Kinder],['Krankenkasse',r=>r.Krankenkasse],['Sozialversicherungsnummer',r=>r.SVNummer],['Steuer-ID',r=>r.SteuerID],['Stundenlohn / Gehalt',r=>{const n=parseFloat((r.Stundenlohn||'').replace(',','.'));return isNaN(n)?'':n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}],['Steuerklasse',r=>r.Steuerklasse],['Konfession',r=>r.Konfession],['Gehaltausgang',r=>'']];
+const HOLGER=[['Gehalt Durchzahler oder MiniJober',r=>''],['Stunden',r=>r.Beschaeftigung.startsWith('Minijob')?'Minijob':'Durchzahler'],['Vorname',r=>r.Vorname],['Name',r=>r.Name],['Firma',r=>r.Firma],['Digitale Abrechnungen',r=>r.DigitaleAbrechnung],['E-Mailadresse',r=>r.EMail],['PLZ',r=>r.PLZ],['Ort',r=>r.Ort],['Straße',r=>r.Strasse],['Eintritt',r=>r.Eintritt],['Austritt',r=>r.Austritt],['Geburtstdatum',r=>r.Geburtsdatum],['Familienstand',r=>r.Familienstand],['Bankverbindung',r=>r.IBAN],['Kinder',r=>r.Kinder],['Krankenkasse',r=>r.Krankenkasse],['Sozialversicherungsnummer',r=>r.SVNummer],['Steuer-ID',r=>r.SteuerID],['Stundenlohn / Gehalt',r=>{const n=parseFloat((r.Stundenlohn||'').replace(',','.'));return isNaN(n)?'':n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}],['Steuerklasse',r=>r.Steuerklasse],['Konfession',r=>r.Konfession],['Gehaltausgang',r=>'']];
 const toCSV=r=>'﻿'+HOLGER.map(h=>csvCell(h[0])).join(';')+'\r\n'+HOLGER.map(h=>csvCell(String(h[1](r)??''))).join(';')+'\r\n';
 const toTSV=r=>HOLGER.map(h=>String(h[1](r)??'').replace(/[\t\r\n]+/g,' ')).join('\t');
 const baseName=r=>`Neuanmeldung_${r.Name}_${r.Vorname}`.replace(/[^A-Za-z0-9ÄÖÜäöüß _-]/g,'').replace(/\s+/g,'_');
