@@ -52,6 +52,29 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:170px;z-ind
 main{position:relative;max-width:820px;margin:auto;padding:0 max(5vw,16px) 120px}
 section.pg{display:none;background:var(--panel);border-radius:18px;padding:clamp(20px,4vw,36px);box-shadow:0 10px 30px rgba(20,26,51,.08);border-top:4px solid var(--sky)}
 section.pg.on{display:block}
+.archbtn{display:flex;align-items:center;gap:14px;width:100%;margin-top:18px;padding:18px 20px;border-radius:16px;border:1px solid #3d5278;background:#0f1730;color:#fff;font:inherit;cursor:pointer;text-align:left}
+.archbtn span{font-size:30px}.archbtn b{font-family:Montserrat,sans-serif;font-size:19px}.archbtn small{margin-left:auto;color:var(--sky);font-size:14px}
+.pinrow{display:flex;gap:10px;margin-top:8px}.pinrow input{flex:1;font:inherit;font-size:22px;letter-spacing:6px;padding:12px 14px;border-radius:12px;border:1px solid #3b4d74;background:#0f1530;color:#fff}
+.asearch{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid #3b4d74;background:#0f1530;color:#fff;margin:6px 0 12px}
+.alist{display:flex;flex-direction:column;gap:8px}
+.aitem{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:14px;border:1px solid #3d5278;background:#14203d;color:#fff;font:inherit;text-align:left;cursor:pointer}
+.aitem b{font-size:17px}.aitem small{display:block;color:#b9c8dc;font-size:13px;margin-top:2px}
+.aitem .tag{margin-left:auto;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;background:#2b3d63;color:#cfe0f2;white-space:nowrap}
+.aitem .tag.ok{background:var(--sky);color:#141a33}
+.aempty{color:#b9c8dc;padding:16px 0}
+.dinfo{color:#b9c8dc;font-size:14px;line-height:1.6;margin:-4px 0 6px}
+.allbtn{display:block;width:100%;margin-top:22px;padding:16px 18px;border-radius:16px;border:0;background:var(--sky);color:#141a33;font:inherit;text-align:left;cursor:pointer}.allbtn b{font-family:Montserrat,sans-serif;font-size:18px;display:block}.allbtn small{display:block;font-size:13px;margin-top:4px;opacity:.85}
+.dbtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#ddel.armed{background:var(--bad);color:#fff;border-color:var(--bad)}
+.vlink{display:block;margin:16px auto 0;background:none;border:0;color:var(--sky);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px}.vgrid .full{grid-column:1/-1}
+.vf label,.vf .lab{display:block;font-weight:700;font-size:14px;color:#fff;margin-bottom:6px}
+.vf input[type=text],.vf select{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border-radius:12px;border:1px solid #3b4d74;background:#0f1530;color:#fff}
+.vf .opts{display:flex;gap:10px;flex-wrap:wrap}.vf .opts label{display:flex;align-items:center;gap:8px;border:1px solid #3b4d74;border-radius:12px;padding:10px 14px;font-weight:600;color:#fff;margin:0}
+.vfile{display:inline-block;margin-top:14px;cursor:pointer}.vfile input{display:none}.vfile span{display:inline-block;background:var(--sky);color:#141a33;font-weight:700;border-radius:999px;padding:10px 18px}
+.vmsg{margin-top:10px;font-size:14px;color:#b9c8dc;min-height:1em}.vmsg.err{color:#ffb4b4}
+.vbtns{display:flex;justify-content:space-between;margin-top:20px}
+.vf input.vbad{border-color:#ff8a8a}
 section.pg h2{font-size:24px;margin-bottom:4px;color:var(--ink)}
 .hint{color:var(--mute);font-size:15px;margin:0 0 18px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 18px}
@@ -93,29 +116,11 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
 .staff .f.bad .opts{background:transparent}
 .handover{margin-top:20px;padding:14px 16px;border-radius:12px;background:#0f1730;color:#b9c8dc;font-size:15px}
 </style>
-<section class="pg staff" data-name="Nur für Social-Unitas-Mitarbeiter">
+<section class="pg staff" data-name="Büro">
   <span class="badge">Nur für Social-Unitas-Mitarbeiter</span>
-  <h2>Angaben vom Büro</h2>
-  <p class="hint">Diese Angaben trägt das Büro ein, bevor das iPad an die neue Person geht. Die neue Person sieht diesen Bereich danach nicht mehr.</p>
-  <div class="grid">
-    <div class="f full" data-req><span class="lab">Firma <i>*</i></span>
-      <div class="opts">
-        <label><input type="radio" name="firma" value="WEST">WEST</label>
-        <label><input type="radio" name="firma" value="SÜD">SÜD (HS)</label>
-        <label><input type="radio" name="firma" value="OST">OST (HO)</label>
-      </div><div class="msg"></div></div>
-    <div class="f full" data-req><span class="lab">Beschäftigungsart <i>*</i></span>
-      <div class="opts">
-        <label><input type="radio" name="art" value="Minijob">Minijob</label>
-        <label><input type="radio" name="art" value="kein Minijob">Kein Minijob</label>
-      </div><div class="msg"></div></div>
-    <div class="f" data-check="lohnopt"><label for="lohn">Stundenlohn in € <span style="font-weight:400;color:#b9c8dc">(optional)</span></label><input type="text" id="lohn" name="lohn" inputmode="decimal" placeholder="z. B. 18,00"><div class="msg"></div></div>
-    <div class="row2">
-    <div class="f" data-check="eintritt"><label for="eintritt">Eintritt <span style="font-weight:400;color:#b9c8dc">(optional)</span></label><input type="text" class="dt" id="eintritt" name="eintritt" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"><div class="msg"></div></div>
-    <div class="f" data-check="austritt"><label for="austritt">Austritt <span style="font-weight:400;color:#b9c8dc">(optional)</span></label><input type="text" class="dt" id="austritt" name="austritt" inputmode="numeric" maxlength="10" placeholder="unbefristet"><div class="msg"></div></div>
-    </div>
-  </div>
-  <div class="handover">Danach auf <b>„An neue Person übergeben“</b> tippen und das iPad weitergeben.</div>
+  <h2>Büro</h2>
+  <p class="hint">Neue Person da? Tippe unten auf <b>„Neuen Bogen starten“</b> und gib das iPad weiter. Firma, Beschäftigungsart, Stundenlohn, Eintritt und Austritt trägst du später im Archiv ein – wenn die Person zur Vertragsunterschrift kommt.</p>
+  <button type="button" class="archbtn" id="openarchiv"><span>📁</span><b>Archiv öffnen</b><small id="archcount">Ausgefüllte Personalbögen</small></button>
 </section>
 
 <!-- 1: Persönliche Angaben -->
@@ -203,7 +208,7 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
   <h2>3. Bestätigung und Unterschrift</h2>
   <div class="legal">Ich versichere, dass die Angaben der Wahrheit entsprechen. Ich verpflichte mich, meinem Arbeitgeber alle Änderungen, insbesondere in Bezug auf weitere Beschäftigungen (Art, Dauer und Entgelt), unverzüglich mitzuteilen. Ich bestätige, die Informationen nach Art. 13 DSGVO sowie das „Merkblatt über die mögliche Befreiung von der Rentenversicherungspflicht“ bei einem Minijob erhalten zu haben.</div>
   <div id="rvbox" hidden>
-    <div class="f full" data-req><span class="lab">Rentenversicherung im Minijob <i>*</i></span>
+    <div class="f full" data-req><span class="lab">Rentenversicherung – nur wichtig, falls du einen Minijob bekommst <i>*</i></span>
       <div class="opts"><label><input type="radio" name="rv" value="mit RV">Ich zahle in die Rentenversicherung ein</label><label><input type="radio" name="rv" value="ohne RV">Ich beantrage die Befreiung</label></div><div class="msg"></div></div>
     <div class="legal" id="rvtext" hidden>Antrag auf Befreiung von der Rentenversicherungspflicht nach § 6 Abs. 1b SGB VI: Hiermit beantrage ich die Befreiung von der Versicherungspflicht in der Rentenversicherung im Rahmen meiner geringfügig entlohnten Beschäftigung und verzichte damit auf den Erwerb von Pflichtbeitragszeiten. Mir ist bekannt, dass der Antrag für alle zeitgleich ausgeübten Minijobs gilt, für die Dauer der Beschäftigungen bindend ist und nicht zurückgenommen werden kann. Ich informiere alle weiteren Arbeitgeber über diesen Antrag.</div>
   </div>
@@ -244,13 +249,10 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
   <div class="unlockrow"><button type="button" class="mini" id="unlock">Büro</button></div>
   <div class="office" id="office" hidden>
     <h3>Für das Büro</h3>
-    <p style="margin:0 0 6px;font-size:15px">Speichere beide Dateien im iCloud-Ordner „Neuanmeldungen“. Danach den Bogen leeren.</p>
+    <p style="margin:0 0 10px;font-size:15px" id="archok">✓ Der Bogen ist im Archiv gespeichert. Wenn die Person zur Vertragsunterschrift kommt: Archiv öffnen → Person antippen.</p>
     <div class="saverow">
-      <button type="button" class="btn" id="savepdf">PDF speichern</button>
-      <button type="button" class="btn" id="savecsv">Tabellenzeile speichern</button>
-      <button type="button" class="btn ghost" id="printpdf">Drucken</button>
-      <button type="button" class="btn" id="savevertrag">Arbeitsvertrag speichern</button>
-      <button type="button" class="btn ghost" id="copycsv" hidden>Zeile kopieren</button>
+      <button type="button" class="btn" id="donearchiv">Archiv öffnen</button>
+      <span style="display:none"><button type="button" id="savepdf"></button><button type="button" id="savecsv"></button><button type="button" id="printpdf"></button><button type="button" id="savevertrag"></button><button type="button" id="copycsv"></button></span>
     </div>
     <div class="status" id="status"></div>
     <table class="summary" id="summary"></table>
@@ -262,6 +264,72 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
 </section>
 
 </form>
+<section class="pg staff" id="apanel" style="display:none">
+  <span class="badge">Nur für Social-Unitas-Mitarbeiter</span>
+  <h2>Archiv</h2>
+  <div id="pinbox">
+    <p class="hint" id="pinhint">Bitte Büro-PIN eingeben.</p>
+    <div class="pinrow"><input type="password" id="pin" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="PIN"><button type="button" class="btn" id="pinok">Öffnen</button></div>
+    <div class="vmsg" id="pinmsg"></div>
+  </div>
+  <div id="archbody" hidden>
+    <p class="hint">Alle ausgefüllten Personalbögen auf diesem iPad. Person antippen, um Firma, Beschäftigungsart, Stundenlohn, Eintritt und Austritt einzutragen und die Dateien zu erstellen.</p>
+    <input type="text" id="asearch" class="asearch" placeholder="🔍 Name suchen">
+    <div id="alist" class="alist"></div>
+    <button type="button" class="vlink" id="openvertrag">📄 Vertrag ohne Archiv erstellen (aus CSV oder von Hand)</button>
+  </div>
+  <div class="vbtns"><button type="button" class="btn ghost" id="aback">Zurück</button></div>
+</section>
+<section class="pg staff" id="dpanel" style="display:none">
+  <span class="badge">Nur für Social-Unitas-Mitarbeiter</span>
+  <h2 id="dname"></h2>
+  <div class="dinfo" id="dinfo"></div>
+  <div class="vgrid">
+    <div class="vf full"><span class="lab">Firma *</span><div class="opts">
+      <label><input type="radio" name="dfirma" value="WEST">WEST</label><label><input type="radio" name="dfirma" value="SÜD">SÜD (HS)</label><label><input type="radio" name="dfirma" value="OST">OST (HO)</label></div></div>
+    <div class="vf full"><span class="lab">Beschäftigungsart *</span><div class="opts">
+      <label><input type="radio" name="dart" value="Minijob">Minijob</label><label><input type="radio" name="dart" value="kein Minijob">Kein Minijob</label></div>
+      <div class="vmsg" id="drv"></div></div>
+    <div class="vf"><label for="dlohn">Stundenlohn in €</label><input id="dlohn" type="text" inputmode="decimal" placeholder="z. B. 18,00"></div>
+    <div class="vf"><label for="dvdatum">Vertragsdatum</label><input id="dvdatum" class="dt" type="text" inputmode="numeric" maxlength="10"></div>
+    <div class="vf"><label for="deintritt">Eintritt</label><input id="deintritt" class="dt" type="text" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"></div>
+    <div class="vf"><label for="daustritt">Austritt</label><input id="daustritt" class="dt" type="text" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"></div>
+  </div>
+  <button type="button" class="allbtn" id="dall"><b>✓ Vertrag erstellen &amp; alles speichern</b><small>Arbeitsvertrag, Personalbogen und Tabellenzeile in einem Schritt – auf dem iPad z. B. in iCloud „Neuanmeldungen“ (kommt auf den Mac) oder in die HiDrive-App</small></button>
+  <div class="dbtns">
+    <button type="button" class="btn" id="dvertrag">Arbeitsvertrag speichern</button>
+    <button type="button" class="btn" id="dpdf">Personalbogen speichern</button>
+    <button type="button" class="btn" id="dcsv">Tabellenzeile speichern</button>
+    <button type="button" class="btn ghost" id="dprint">Personalbogen drucken</button>
+    <button type="button" class="btn ghost" id="dprintv">Vertrag drucken</button>
+  </div>
+  <div class="vmsg" id="dstatus"></div>
+  <div class="vbtns"><button type="button" class="btn ghost" id="dback">Zurück zum Archiv</button><button type="button" class="mini" id="ddel">Aus Archiv löschen</button></div>
+</section>
+<section class="pg staff" id="vpanel" style="display:none">
+  <span class="badge">Nur für Social-Unitas-Mitarbeiter</span>
+  <h2>Arbeitsvertrag erstellen</h2>
+  <p class="hint">Für Bewerber, die den Personalbogen schon früher ausgefüllt haben. Lade die gespeicherte Tabellenzeile (CSV) aus dem Ordner „Neuanmeldungen“ – oder trag die Angaben von Hand ein.</p>
+  <label class="vfile"><input type="file" id="vcsv" accept=".csv,text/csv,text/plain"><span>📂 Tabellenzeile (CSV) laden</span></label>
+  <div class="vmsg" id="vloaded"></div>
+  <div class="vgrid">
+    <div class="vf full"><span class="lab">Firma</span><div class="opts">
+      <label><input type="radio" name="vfirma" value="WEST">WEST</label><label><input type="radio" name="vfirma" value="SÜD">SÜD (HS)</label><label><input type="radio" name="vfirma" value="OST">OST (HO)</label></div></div>
+    <div class="vf"><label for="vanrede">Anrede</label><select id="vanrede"><option value="">–</option><option>Herr</option><option>Frau</option></select></div>
+    <div class="vf"></div>
+    <div class="vf"><label for="vvorname">Vorname</label><input id="vvorname" type="text"></div>
+    <div class="vf"><label for="vname">Nachname</label><input id="vname" type="text"></div>
+    <div class="vf full"><label for="vstrasse">Straße und Hausnummer</label><input id="vstrasse" type="text"></div>
+    <div class="vf"><label for="vplz">PLZ</label><input id="vplz" type="text" inputmode="numeric" maxlength="5"></div>
+    <div class="vf"><label for="vort">Ort</label><input id="vort" type="text"></div>
+    <div class="vf"><label for="veintritt">Eintritt</label><input id="veintritt" class="dt" type="text" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"></div>
+    <div class="vf"><label for="vaustritt">Austritt</label><input id="vaustritt" class="dt" type="text" inputmode="numeric" maxlength="10" placeholder="TT.MM.JJJJ"></div>
+    <div class="vf"><label for="vlohn">Stundenlohn in €</label><input id="vlohn" type="text" inputmode="decimal" placeholder="z. B. 18,00"></div>
+    <div class="vf"><label for="vdatum">Vertragsdatum</label><input id="vdatum" class="dt" type="text" inputmode="numeric" maxlength="10"></div>
+  </div>
+  <div class="vmsg" id="vstatus"></div>
+  <div class="vbtns"><button type="button" class="btn ghost" id="vback">Zurück</button><button type="button" class="btn" id="vsave">Arbeitsvertrag speichern</button></div>
+</section>
 </main>
 
 <style>
@@ -347,7 +415,7 @@ const MiniPDF=(()=>{
 <script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const form=$('#form'), pages=$$('section.pg');
+const form=$('#form'), pages=$$('#form section.pg');
 let step=0, signed=false, touched=new Set();
 
 /* ---------- Prüfungen ---------- */
@@ -512,7 +580,7 @@ autocomplete(form.geburtsort,srcGebort);autocomplete(form.ort,srcOrt);autocomple
 form.plz.addEventListener('input',()=>{const d=form.plz.value.replace(/\D/g,'').slice(0,5);if(d!==form.plz.value)form.plz.value=d;$('#ortauto').textContent='';if(d.length===5&&d!==plzState.plz)loadPLZ(d);if(d.length<5)plzState={plz:'',places:null,streets:null}});
 form.ort.addEventListener('input',()=>{delete form.ort.dataset.auto;$('#ortauto').textContent=''});
 $$('.ovr').forEach(c=>c.addEventListener('change',()=>{const f=c.closest('.f');touched.add(f);check(f)}));
-form.lohn.addEventListener('input',()=>{const d=form.lohn.value.replace(/[^\d,.]/g,'');if(d!==form.lohn.value)form.lohn.value=d});
+
 form.iban.addEventListener('input',async()=>{const c=clean(form.iban.value);const b=$('#bankauto');if(c.length===22&&ibanOk(c)){await loadBLZ();const name=(BLZ&&BLZ[c.slice(4,12)])||BANKS[c.slice(4,12)];if(name&&(!form.bank.value.trim()||form.bank.dataset.auto)){form.bank.value=name;form.bank.dataset.auto=1;b.textContent='Bank wurde anhand der IBAN erkannt.';recheck();const f=form.bank.closest('.f');touched.add(f);check(f)}}else if(form.bank.dataset.auto){form.bank.value='';delete form.bank.dataset.auto;b.textContent=''}});
 form.bank.addEventListener('input',()=>{delete form.bank.dataset.auto;$('#bankauto').textContent=''});
 
@@ -524,7 +592,7 @@ function conditional(){
   const kv=form.kv.value; $('#kassebox').hidden=kv!=='gesetzlich';
   const anders=kv==='privat'||(kv==='gesetzlich'&&form.kasse.value==='__andere'); $('#kasseandersbox').hidden=!anders;
   $('#kasseandersbox label').firstChild.textContent=kv==='privat'?'Name der privaten Versicherung ':'Name der Krankenkasse (genau wie auf der Karte) ';
-  const mini=form.art.value==='Minijob'; $('#rvbox').hidden=!mini;
+  const mini=true; $('#rvbox').hidden=false;
   $('#rvtext').hidden=form.rv.value!=='ohne RV';
 }
 
@@ -550,7 +618,7 @@ function show(i){
   $('#back').hidden=i===1;$('#tostaff').hidden=i!==1;$('#tostaff').textContent='Büro-Seite';
   $('#nav').hidden=i===pages.length-1;$('#office').hidden=true;$('#unlock').textContent='Büro';$('#unlock').classList.remove('armed');
   if(i===pages.length-1&&record)$('#thankshead').textContent=`Vielen Dank, ${record.Vorname.split(' ')[0]}!`;
-  $('#next').textContent=i===0?'An neue Person übergeben':i===pages.length-2?'Absenden':'Weiter';
+  $('#next').textContent=i===0?'Neuen Bogen starten':i===pages.length-2?'Absenden':'Weiter';
   $('#navmsg').textContent='';
   window.scrollTo({top:0});
   if(i===pages.length-2) requestAnimationFrame(sizePad);
@@ -560,24 +628,24 @@ $('#next').addEventListener('click',()=>{
   const req=visibleReq(pages[step]);let first=null;
   req.forEach(f=>{f.dataset.forced=1;touched.add(f);if(!check(f)&&!first)first=f});
   if(first){$('#navmsg').textContent='Bitte die rot markierten Felder prüfen.';first.scrollIntoView({block:'center',behavior:'smooth'});return}
-  if(step===pages.length-2){finish();notifyOffice();}
+  if(step===pages.length-2){finish();archiveSave(record);notifyOffice();}
   show(step+1);
 });
 
 /* ---------- Daten ---------- */
 const deDate=v=>{if(!v)return'';const[y,m,d]=v.split('-');return`${d}.${m}.${y}`};
-let record=null;
+let record=null;let currentId=null;
 function collect(){
   const g=n=>(form[n]?.value||'').trim();
-  const mini=g('art')==='Minijob';
+  const mini=false;
   return {
-    Vorname:g('vorname'),Name:g("nachname"),Firma:g('firma'),
+    Vorname:g('vorname'),Name:g("nachname"),Firma:'',_rv:g('rv'),
     Beschaeftigung: mini?`Minijob ${g('rv')}`:'kein Minijob',
     DigitaleAbrechnung:g('digital'),EMail:g('email'),PLZ:g('plz'),Ort:g('ort'),Strasse:`${g('strasse')} ${g('hnr')}`.trim(),
-    Eintritt:g('eintritt'),Austritt:g('austritt'),Geburtsdatum:g('geburtsdatum'),
+    Eintritt:'',Austritt:'',Geburtsdatum:g('geburtsdatum'),
     Familienstand:g('familienstand'),IBAN:clean(g('iban')).replace(/(.{4})/g,'$1 ').trim(),
     Kinder:g('kinder')==='ja'?g('anzahl').replace(/,0$/,''):'0',Krankenkasse:g('kv')==='gesetzlich'&&g('kasse')!=='__andere'?g('kasse'):g('kasseanders'),SVNummer:clean(g('sv')),
-    SteuerID:g('steuer').replace(/\D/g,''),Stundenlohn:g('lohn').replace('.',','),Steuerklasse:g('klasse'),
+    SteuerID:g('steuer').replace(/\D/g,''),Stundenlohn:'',Steuerklasse:g('klasse'),
     Konfession:g('konf')==='keine'?'nein':g('konf'),
     Anrede:g('anrede'),Geburtsname:g('geburtsname'),Geburtsort:(form.geburtsort._data&&form.geburtsort._data.cc&&form.geburtsort._data.cc!=='DE')?`${g('geburtsort')} (${form.geburtsort._data.country})`:g('geburtsort'),Staatsangehoerigkeit:g('staat')==='staatenlos'?'staatenlos':cname(g('staat')),
     Schulabschluss:g('schule'),Berufsabschluss:g('beruf'),Telefon:`+${form.vorwahl.selectedOptions[0].dataset.code} ${g('telefon').replace(/\D/g,'').replace(/^0+/,'')}`,EmpfohlenVon:g('empfohlen'),
@@ -609,7 +677,7 @@ function makeVertrag(r){
   const doc=new MiniPDF();const firma=FIRMEN[r.Firma];
   const font=(sz,b)=>{doc.setFont('helvetica',b?'bold':'normal');doc.setFontSize(sz)};
   const lohn=(()=>{const n=parseFloat(String(r.Stundenlohn).replace(',','.'));return n.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})})();
-  const heute=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+  const heute=r.Vertragsdatum||new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
   const L=25,R=185,W=R-L,TOP=22,BOT=268;let y=0,page=0;
   const footer=()=>{doc.setTextColor(60);font(7);doc.text(firma.toUpperCase(),L,277);doc.text('Tangstedter Landstr. 79',L,280.5);doc.text('22415 Hamburg',L,284);
     doc.text('Geschäftsführer',105,280.5,{align:'center'});doc.text('Emir Hrnjic',105,284,{align:'center'});doc.text('Amtsgericht Hamburg',R,277,{align:'right'});
@@ -768,7 +836,7 @@ $('#printpdf').addEventListener('click',()=>{if(!record)return;const w=window.op
 const NTFY_TOPIC='socialunitas-pb-587e425996';
 let notified=false;
 function notifyOffice(){if(notified||!NTFY_TOPIC)return;notified=true;
-  const firma=(form.querySelector('input[name=firma]:checked')||{}).value||'';
+  const firma='';
   const u=`https://ntfy.sh/${NTFY_TOPIC}?title=${encodeURIComponent('Personalbogen fertig')}&tags=clipboard&priority=4`;
   fetch(u,{method:'POST',body:`Eine neue Person hat den Personalbogen am iPad abgeschlossen${firma?' (Firma '+firma+')':''}. Bitte zum iPad kommen.`}).catch(()=>{notified=false})}
 $('#savecsv').addEventListener('click',()=>save('csv'));
@@ -787,7 +855,7 @@ $('#reset').addEventListener('click',()=>{
   ctx.clearRect(0,0,pad.width,pad.height);
   $$('.f').forEach(f=>{f.classList.remove('bad','ok');delete f.dataset.forced;const m=f.querySelector('.msg');if(m)m.textContent=''});
   $('#savepdf').textContent='PDF speichern';$('#savecsv').textContent='Tabellenzeile speichern';
-  conditional();notified=false;mailState={dom:'',ok:null};show(0);clearState();
+  conditional();notified=false;currentId=null;mailState={dom:'',ok:null};show(0);clearState();
 });
 
 
@@ -796,7 +864,7 @@ const STORE='pb_entwurf';let saveT=null,restoring=false;
 function saveState(){if(restoring)return;clearTimeout(saveT);saveT=setTimeout(()=>{try{
   const v={};for(const el of form.elements){if(!el.name&&!el.id)continue;if(el.type==='radio'){if(el.checked)v['r:'+el.name]=el.value}else if(el.type==='checkbox')v['c:'+(el.id||el.name)]=el.checked;else if(el.tagName!=='BUTTON')v['v:'+(el.id||el.name)]=el.value}
   const ac={};['geburtsort','ort','strasse'].forEach(n=>{ac[n]={p:form[n].dataset.picked||'',d:form[n]._data||{}}});
-  localStorage.setItem(STORE,JSON.stringify({v,ac,step,sig:signed?pad.toDataURL('image/png'):null,t:Date.now()}))}catch(e){}},300)}
+  localStorage.setItem(STORE,JSON.stringify({v,ac,step,id:currentId,sig:signed?pad.toDataURL('image/png'):null,t:Date.now()}))}catch(e){}},300)}
 function clearState(){try{localStorage.removeItem(STORE)}catch(e){}}
 function restoreState(){let st;try{st=JSON.parse(localStorage.getItem(STORE)||'null')}catch(e){st=null}
   if(!st||Date.now()-st.t>12*3600*1000){clearState();return false}
@@ -810,11 +878,132 @@ function restoreState(){let st;try{st=JSON.parse(localStorage.getItem(STORE)||'n
   if(st.sig){const img=new Image();img.onload=()=>{const draw=()=>{if(!pad.getBoundingClientRect().width){setTimeout(draw,200);return}ctx.clearRect(0,0,pad.width,pad.height);ctx.drawImage(img,0,0,pad.width/2,pad.height/2);signed=true};draw()};img.src=st.sig}
   $$('.f[data-req]').forEach(f=>{const i=f.querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea');if(i&&i.value){touched.add(f);check(f)}});
   restoring=false;
+  currentId=st.id||null;
   const target=Math.min(st.step||0,pages.length-1);
   if(target===pages.length-1){show(pages.length-2);setTimeout(()=>{if(signed){finish();show(pages.length-1)}},400)}else show(target);
   return true}
 form.addEventListener('input',saveState);form.addEventListener('change',saveState);pad.addEventListener('pointerup',saveState);$('#clearsig').addEventListener('click',saveState);
 if(!restoreState()){conditional(); show(0);}
+
+/* ---------- Arbeitsvertrag später erstellen ---------- */
+const V=id=>document.getElementById(id);
+/* ---------- Archiv (nur auf diesem iPad, IndexedDB) ---------- */
+const DB={db:null,
+  open(){if(this.db)return Promise.resolve(this.db);return new Promise((res,rej)=>{const q=indexedDB.open('su_personalbogen',1);q.onupgradeneeded=()=>q.result.createObjectStore('archiv',{keyPath:'id'});q.onsuccess=()=>{this.db=q.result;res(q.result)};q.onerror=()=>rej(q.error)})},
+  async run(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction('archiv',mode);const r=fn(t.objectStore('archiv'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})},
+  put(o){return this.run('readwrite',s=>s.put(o))},get(id){return this.run('readonly',s=>s.get(id))},all(){return this.run('readonly',s=>s.getAll())},del(id){return this.run('readwrite',s=>s.delete(id))}};
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+async function archiveSave(rec){
+  try{if(!currentId)currentId=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const old=await DB.get(currentId);
+    await DB.put({id:currentId,created:old?old.created:Date.now(),updated:Date.now(),rec,staff:old?old.staff:{},contract:old?old.contract:false});
+    $('#archok').textContent='✓ Der Bogen ist im Archiv gespeichert. Wenn die Person zur Vertragsunterschrift kommt: Archiv öffnen → Person antippen.';saveState();updateCount();
+  }catch(e){$('#archok').textContent='⚠️ Speichern im Archiv hat nicht geklappt. Bitte nicht leeren und Bescheid geben.'}}
+async function updateCount(){try{const n=(await DB.all()).length;$('#archcount').textContent=n===1?'1 Person':`${n} Personen`}catch(e){}}
+updateCount();
+const panelsOff=()=>{['apanel','dpanel','vpanel'].forEach(id=>V(id).style.display='none')};
+function showPanel(id){form.style.display='none';$('#nav').hidden=true;$('#stepname').textContent='Büro – Archiv';panelsOff();V(id).style.display='block';window.scrollTo(0,0)}
+function closePanels(){panelsOff();form.style.display='';show(step)}
+let pinOk=false;
+const getPin=()=>{try{return localStorage.getItem('su_pin')||''}catch(e){return''}};
+function openArchiv(){showPanel('apanel');if(pinOk){V('pinbox').hidden=true;V('archbody').hidden=false;renderList()}else{V('pinbox').hidden=false;V('archbody').hidden=true;V('pin').value='';V('pinmsg').textContent='';
+  V('pinhint').textContent=getPin()?'Bitte Büro-PIN eingeben.':'Lege jetzt einmalig eine Büro-PIN fest (mind. 4 Ziffern). Damit öffnet ihr künftig das Archiv.';setTimeout(()=>V('pin').focus(),100)}}
+let pinFirst='';
+V('pinok').addEventListener('click',()=>{const p=V('pin').value.trim();const m=V('pinmsg');m.classList.remove('err');
+  if(!/^\d{4,8}$/.test(p)){m.classList.add('err');m.textContent='Bitte 4 bis 8 Ziffern.';return}
+  const saved=getPin();
+  if(!saved){if(!pinFirst){pinFirst=p;V('pin').value='';V('pinhint').textContent='PIN zur Sicherheit noch einmal eingeben.';return}
+    if(p!==pinFirst){pinFirst='';V('pin').value='';m.classList.add('err');m.textContent='Die PINs stimmen nicht überein. Bitte neu festlegen.';V('pinhint').textContent='Lege eine Büro-PIN fest (mind. 4 Ziffern).';return}
+    try{localStorage.setItem('su_pin',p)}catch(e){}pinFirst=''}
+  else if(p!==saved){m.classList.add('err');m.textContent='Falsche PIN.';V('pin').value='';return}
+  pinOk=true;openArchiv()});
+V('pin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();V('pinok').click()}});
+V('openarchiv').addEventListener('click',openArchiv);V('donearchiv').addEventListener('click',openArchiv);
+V('aback').addEventListener('click',()=>{pinOk=false;closePanels()});
+V('asearch').addEventListener('input',renderList);
+const fmtD=t=>new Date(t).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+async function renderList(){const L=V('alist');let items=[];try{items=await DB.all()}catch(e){}
+  const q=norm(V('asearch').value);items=items.filter(x=>!q||norm(x.rec.Vorname+' '+x.rec.Name).includes(q)).sort((a,b)=>b.created-a.created);
+  L.textContent='';if(!items.length){L.innerHTML='<div class="aempty">Noch keine Personalbögen im Archiv.</div>';return}
+  items.forEach(x=>{const b=document.createElement('button');b.type='button';b.className='aitem';
+    b.innerHTML=`<div><b>${esc(x.rec.Vorname)} ${esc(x.rec.Name)}</b><small>ausgefüllt am ${fmtD(x.created)} · geb. ${esc(x.rec.Geburtsdatum)}</small></div><span class="tag${x.contract?' ok':''}">${x.contract?'Vertrag erstellt':'offen'}</span>`;
+    b.addEventListener('click',()=>openDetail(x.id));L.appendChild(b)})}
+let cur=null;
+async function openDetail(id){cur=await DB.get(id);if(!cur)return;const r=cur.rec,st=cur.staff||{};
+  showPanel('dpanel');V('dname').textContent=`${r.Anrede==='Herr'||r.Anrede==='Frau'?r.Anrede+' ':''}${r.Vorname} ${r.Name}`;
+  V('dinfo').innerHTML=`geb. ${esc(r.Geburtsdatum)} · ${esc(r.Strasse)}, ${esc(r.PLZ)} ${esc(r.Ort)}<br>${esc(r.Telefon)} · ${esc(r.EMail)}<br>Personalbogen ausgefüllt am ${fmtD(cur.created)}`;
+  $$('input[name=dfirma]').forEach(i=>i.checked=i.value===st.Firma);$$('input[name=dart]').forEach(i=>i.checked=i.value===st.Art);
+  V('dlohn').value=st.Stundenlohn||'';V('deintritt').value=st.Eintritt||'';V('daustritt').value=st.Austritt||'';
+  V('dvdatum').value=st.Vertragsdatum||new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});
+  V('dstatus').textContent='';V('dstatus').classList.remove('err');rvInfo();const d=V('ddel');d.classList.remove('armed');d.textContent='Aus Archiv löschen'}
+function rvInfo(){const art=(document.querySelector('input[name=dart]:checked')||{}).value;const rv=cur&&cur.rec._rv;
+  V('drv').textContent=art==='Minijob'?(rv==='ohne RV'?'Rentenversicherung: Person beantragt die Befreiung (Antrag kommt als Seite 3 in den Personalbogen).':'Rentenversicherung: Person zahlt ein (keine Befreiung).'):''}
+function readStaff(){return{Firma:(document.querySelector('input[name=dfirma]:checked')||{}).value||'',Art:(document.querySelector('input[name=dart]:checked')||{}).value||'',
+  Stundenlohn:V('dlohn').value.trim(),Eintritt:V('deintritt').value.trim(),Austritt:V('daustritt').value.trim(),Vertragsdatum:V('dvdatum').value.trim()}}
+async function persistStaff(){if(!cur)return;cur.staff=readStaff();try{await DB.put(cur)}catch(e){}}
+$$('#dpanel input').forEach(i=>{i.addEventListener('change',()=>{persistStaff();rvInfo()});i.addEventListener('input',()=>{if(i.id==='dlohn'){const d=i.value.replace(/[^\d,.]/g,'');if(d!==i.value)i.value=d}persistStaff()})});
+$$('#dpanel input.dt').forEach(el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').slice(0,8);let o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,4);if(d.length>4)o+='.'+d.slice(4);if(o!==el.value)el.value=o}));
+function merged(){const st=readStaff(),r={...cur.rec};const mini=st.Art==='Minijob';
+  r.Firma=st.Firma;r.Stundenlohn=st.Stundenlohn.replace('.',',');r.Eintritt=st.Eintritt;r.Austritt=st.Austritt;r.Vertragsdatum=st.Vertragsdatum;
+  r.Beschaeftigung=mini?`Minijob ${r._rv||''}`.trim():'kein Minijob';r.RVBefreiung=mini&&r._rv==='ohne RV'?'beantragt':'nein';return r}
+function dcheck(kind){const st=readStaff(),miss=[];$$('#dpanel input').forEach(i=>i.classList.remove('vbad'));
+  const bad=id=>V(id).classList.add('vbad');
+  if(!st.Firma)miss.push('Firma');if(!st.Art)miss.push('Beschäftigungsart');
+  if(st.Stundenlohn&&isNaN(parseFloat(st.Stundenlohn.replace(',','.')))){miss.push('Stundenlohn');bad('dlohn')}
+  if(st.Eintritt&&!toISO(st.Eintritt)){miss.push('Eintritt (TT.MM.JJJJ)');bad('deintritt')}
+  if(st.Austritt&&!toISO(st.Austritt)){miss.push('Austritt (TT.MM.JJJJ)');bad('daustritt')}
+  if(kind==='vertrag'){if(!st.Stundenlohn){miss.push('Stundenlohn');bad('dlohn')}if(!st.Eintritt){miss.push('Eintritt');bad('deintritt')}if(!st.Austritt){miss.push('Austritt');bad('daustritt')}if(!toISO(st.Vertragsdatum)){miss.push('Vertragsdatum');bad('dvdatum')}}
+  if(!miss.length&&st.Eintritt&&st.Austritt&&toISO(st.Austritt)<toISO(st.Eintritt)){miss.push('Austritt liegt vor Eintritt');bad('daustritt')}
+  const m=V('dstatus');if(miss.length){m.classList.add('err');m.textContent='Bitte prüfen: '+miss.join(', ');return false}m.classList.remove('err');return true}
+const dfile=r=>`${r.Name}_${r.Vorname}`.replace(/[^A-Za-z0-9ÄÖÜäöüß _-]/g,'').replace(/\s+/g,'_');
+const openPdf=blob=>{const w=window.open(URL.createObjectURL(new Blob([blob],{type:'application/pdf'})),'_blank');V('dstatus').textContent=w?'PDF geöffnet – dort über „Teilen“ → „Drucken“.':'Bitte Pop-ups erlauben, um zu drucken.'};
+V('dvertrag').addEventListener('click',async()=>{if(!dcheck('vertrag'))return;const r=merged();plainDownload(makeVertrag(r),`Arbeitsvertrag_${dfile(r)}.pdf`);cur.contract=true;await persistStaff();V('dstatus').textContent='✓ Arbeitsvertrag gespeichert – bitte ausdrucken und unterschreiben lassen.'});
+V('dpdf').addEventListener('click',()=>{if(!dcheck('pdf'))return;const r=merged();plainDownload(makePDF(r),`${baseName(r)}.pdf`);V('dstatus').textContent='✓ Personalbogen gespeichert.'});
+V('dcsv').addEventListener('click',()=>{if(!dcheck('csv'))return;const r=merged();const clean={};for(const k in r)if(!k.startsWith('_'))clean[k]=r[k];plainDownload(new Blob([toCSV(clean)],{type:'text/csv;charset=utf-8'}),`${baseName(r)}.csv`);V('dstatus').textContent='✓ Tabellenzeile gespeichert.'});
+V('dprint').addEventListener('click',()=>{if(!dcheck('pdf'))return;openPdf(makePDF(merged()))});
+V('dprintv').addEventListener('click',()=>{if(!dcheck('vertrag'))return;openPdf(makeVertrag(merged()))});
+V('dback').addEventListener('click',()=>{openArchiv()});
+V('dall').addEventListener('click',async()=>{if(!dcheck('vertrag'))return;const r=merged();const n=dfile(r);const clean={};for(const k in r)if(!k.startsWith('_'))clean[k]=r[k];
+  const files=[new File([makeVertrag(r)],`${n}_Arbeitsvertrag.pdf`,{type:'application/pdf'}),new File([makePDF(r)],`${n}_Personalbogen.pdf`,{type:'application/pdf'}),new File([toCSV(clean)],`${n}_Tabellenzeile.csv`,{type:'text/csv'})];
+  cur.contract=true;await persistStaff();const st=V('dstatus');st.classList.remove('err');
+  if(navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files,title:`Neuanmeldung ${r.Vorname} ${r.Name}`});st.textContent='✓ Gespeichert. Vertrag ausdrucken und unterschreiben lassen.';return}catch(e){if(e&&e.name==='AbortError'){st.textContent='Abgebrochen – nichts gespeichert.';return}}}
+  for(const f of files){plainDownload(f,f.name);await new Promise(res=>setTimeout(res,700))}
+  st.textContent='✓ Alle 3 Dateien gespeichert. Vertrag ausdrucken und unterschreiben lassen.'});
+let delT=null;
+V('ddel').addEventListener('click',async()=>{const b=V('ddel');if(!b.classList.contains('armed')){b.classList.add('armed');b.textContent='Wirklich löschen? Nochmal tippen';delT=setTimeout(()=>{b.classList.remove('armed');b.textContent='Aus Archiv löschen'},3000);return}
+  clearTimeout(delT);try{await DB.del(cur.id)}catch(e){}cur=null;updateCount();openArchiv()});
+
+function openVertrag(){showPanel('vpanel');if(!V('vdatum').value)V('vdatum').value=new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'});window.scrollTo(0,0)}
+function closeVertrag(){openArchiv()}
+V('openvertrag').addEventListener('click',openVertrag);V('vback').addEventListener('click',closeVertrag);
+function parseCSV(t){t=t.replace(/^﻿/,'');const rows=[];let row=[],cell='',q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){cell+='"';i++}else q=false}else cell+=c}
+    else if(c==='"')q=true;else if(c===';'||c===','&&!t.includes(';')){row.push(cell);cell=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}
+  if(cell||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
+V('vcsv').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const msg=V('vloaded');msg.classList.remove('err');
+  try{const rows=parseCSV(await file.text());const H=rows[0].map(h=>h.trim());const d=rows[1]||[];const get=n=>{const i=H.indexOf(n);return i<0?'':(d[i]||'').trim()};
+    if(!H.includes('Vorname')||!H.includes('Name'))throw new Error('format');
+    V('vvorname').value=get('Vorname');V('vname').value=get('Name');V('vstrasse').value=get('Straße');V('vplz').value=get('PLZ');V('vort').value=get('Ort');
+    if(get('Eintritt'))V('veintritt').value=get('Eintritt');if(get('Austritt'))V('vaustritt').value=get('Austritt');
+    const l=get('Stundenlohn / Gehalt').replace(/[^\d,.]/g,'');if(l)V('vlohn').value=l;
+    const fi=get('Firma');const rb=document.querySelector(`input[name=vfirma][value="${fi}"]`);if(rb)rb.checked=true;
+    msg.textContent=`✓ Daten von ${get('Vorname')} ${get('Name')} geladen. Bitte Anrede wählen und Eintritt, Austritt und Stundenlohn prüfen.`;
+  }catch(err){msg.classList.add('err');msg.textContent='Diese Datei konnte nicht gelesen werden. Bitte die Tabellenzeile (CSV) aus „Neuanmeldungen“ wählen.'}
+  e.target.value=''});
+V('vsave').addEventListener('click',()=>{
+  const st=V('vstatus');st.classList.remove('err');$$('#vpanel input').forEach(i=>i.classList.remove('vbad'));
+  const fi=(document.querySelector('input[name=vfirma]:checked')||{}).value||'';
+  const r={Firma:fi,Anrede:V('vanrede').value,Vorname:V('vvorname').value.trim(),Name:V('vname').value.trim(),Strasse:V('vstrasse').value.trim(),PLZ:V('vplz').value.trim(),Ort:V('vort').value.trim(),
+    Eintritt:V('veintritt').value.trim(),Austritt:V('vaustritt').value.trim(),Stundenlohn:V('vlohn').value.trim(),Vertragsdatum:V('vdatum').value.trim()};
+  const miss=[];const req=[['vvorname','Vorname'],['vname','Nachname'],['vstrasse','Straße'],['vplz','PLZ'],['vort','Ort'],['veintritt','Eintritt'],['vaustritt','Austritt'],['vlohn','Stundenlohn'],['vdatum','Vertragsdatum']];
+  if(!fi)miss.push('Firma');
+  req.forEach(([id,n])=>{const v=V(id).value.trim();const bad=!v||(V(id).classList.contains('dt')&&!toISO(v))||(id==='vlohn'&&isNaN(parseFloat(v.replace(',','.'))));if(bad){miss.push(n);V(id).classList.add('vbad')}});
+  if(!miss.length&&toISO(r.Austritt)<toISO(r.Eintritt)){miss.push('Austritt liegt vor Eintritt');V('vaustritt').classList.add('vbad')}
+  if(miss.length){st.classList.add('err');st.textContent='Bitte prüfen: '+miss.join(', ');return}
+  const name=`${r.Name}_${r.Vorname}`.replace(/[^A-Za-z0-9ÄÖÜäöüß _-]/g,'').replace(/\s+/g,'_');
+  plainDownload(makeVertrag(r),`Arbeitsvertrag_${name}.pdf`);st.textContent='✓ Arbeitsvertrag gespeichert – bitte ausdrucken und unterschreiben lassen.'});
+$$('#vpanel input.dt').forEach(el=>el.addEventListener('input',()=>{const d=el.value.replace(/\D/g,'').slice(0,8);let o=d.slice(0,2);if(d.length>2)o+='.'+d.slice(2,4);if(d.length>4)o+='.'+d.slice(4);if(o!==el.value)el.value=o}));
+
 window.__pb={makePDF,makeVertrag:r=>makeVertrag(r),toCSV,notifyOffice:()=>notifyOffice(),get mail(){return mailState},get record(){return record}};
 }
 </script>
