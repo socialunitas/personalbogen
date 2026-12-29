@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S5a0gmEL1S4lobJiHm+y8E4tbelFXAGIhgbkixynucU=' 'sha256-sJE5N20oeCm4YU15WhpXaxk9ZD3CA/EwX+nn/Ljwd6Q=' 'sha256-2L2rmJplxLQ8kdtEHnv0mTh5AS4NxurL/f8vGRnbROQ='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' https://openplzapi.org https://photon.komoot.io https://api.zippopotam.us https://cloudflare-dns.com https://dns.google https://ntfy.sh; object-src 'self' blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S5a0gmEL1S4lobJiHm+y8E4tbelFXAGIhgbkixynucU=' 'sha256-sJE5N20oeCm4YU15WhpXaxk9ZD3CA/EwX+nn/Ljwd6Q=' 'sha256-NbA7KX9kjBQHT/Uh5Ybbs/+HjVlPkC8yNHtTDYFs0kY='; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'self' https://openplzapi.org https://photon.komoot.io https://api.zippopotam.us https://cloudflare-dns.com https://dns.google https://ntfy.sh; object-src 'self' blob:; frame-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -100,6 +100,13 @@ input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px light-dark
 .office h3{margin:0 0 10px;font-size:17px;color:var(--acc)}
 .legal{font-size:14px;color:var(--mute);background:light-dark(#f1f6fa,#141d31);border-radius:10px;padding:14px;margin:6px 0 14px}
 </style>
+<div class="held" id="held" role="img" aria-label="Social Unitas"><svg viewBox="180 130 470 540" aria-hidden="true"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#5fb4dc"/><stop offset=".3" stop-color="#88d4e2"/><stop offset=".7" stop-color="#88d4e2"/><stop offset="1" stop-color="#4c86c4"/></linearGradient>
+<linearGradient id="g2" x1=".3" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#7baac2"/><stop offset=".5" stop-color="#7baac2"/><stop offset="1" stop-color="#4a4783"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#677199"/><stop offset="1" stop-color="#7baac2"/></linearGradient><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="0" y1="142" x2="0" y2="678"><stop offset="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".5" stop-color="#fff"/><stop offset=".8"/></linearGradient></defs>
+<circle class="scheibe" cx="415" cy="410" r="286" fill="#fff"/><mask id="mk"><rect x="100" y="100" width="640" height="640" fill="url(#g4)"/></mask><g mask="url(#mk)"><circle class="ring" cx="415" cy="410" r="268" fill="none" stroke="url(#g3)" stroke-width="7" pathLength="100"/></g>
+<g class="fig a"><path fill="url(#g1)" d="M495 256C430 232 345 248 322 330C308 385 345 440 385 490C425 540 440 575 441 610C468 555 452 505 420 455C388 405 372 360 390 315C405 275 445 258 495 256Z"/><path fill="#5fa9d8" d="M323 328C306 372 322 420 306 474C344 436 356 392 346 352C341 340 333 333 323 328Z"/><circle cx="316" cy="284" r="24" fill="#5fb4dc"/></g>
+<g class="fig b"><path fill="url(#g2)" d="M532 274C475 264 425 285 421 345C418 400 450 440 468 480C488 525 475 570 441 610C492 590 510 540 499 480C490 430 462 395 467 345C470 305 495 280 532 274Z"/><path fill="#677199" d="M466 354C502 398 525 450 527 510C547 450 522 390 466 354Z"/><circle cx="495" cy="339" r="24" fill="#7fa3cb"/></g></svg></div>
 <main>
 <form id="form" novalidate autocomplete="off">
 
@@ -119,13 +126,13 @@ section.pg.staff{background:linear-gradient(160deg,#141a33,#22345a)!important;co
 </style>
 <section class="pg welcome" data-name="Start">
   <h2>Schön, dass du da bist.</h2>
-  <p class="lead">Für deinen Start bei uns brauchen wir ein paar Angaben. Leg dir am besten schon bereit:</p>
-  <ul class="ready">
-    <li><b>Personalausweis</b><span>für Name und Adresse</span></li>
-    <li><b>Bankkarte</b><span>für deine IBAN</span></li>
-    <li><b>Krankenkassenkarte</b><span>für den genauen Namen der Kasse</span></li>
-    <li><b>Sozialversicherungsausweis</b><span>für die 12-stellige Nummer</span></li>
-    <li><b>Brief mit der Steuer-ID</b><span>für die 11 Ziffern</span></li>
+  <p class="lead">In ein paar Minuten bist du fertig. Leg dir diese fünf Sachen bereit:</p>
+  <ul class="karten">
+    <li><svg viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="6" fill="#7baac2"/><circle cx="22" cy="22" r="7" fill="#fff"/><path d="M9 42c0-9 6-12 13-12s13 3 13 12z" fill="#fff"/><path d="M44 16h32M44 26h24M44 36h28" stroke="#1e1c35" stroke-width="3.5"/></svg><div><b>Personalausweis</b><span>Name und Adresse</span></div></li>
+    <li><svg viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="6" fill="#1e1c35"/><rect x="9" y="13" width="14" height="11" rx="2.5" fill="#88d4e2"/><path d="M9 35h42M9 43h26" stroke="#fff" stroke-width="3.5"/><circle cx="64" cy="39" r="7" fill="#677199"/><circle cx="72" cy="39" r="7" fill="#7baac2"/></svg><div><b>Bankkarte</b><span>IBAN</span></div></li>
+    <li><svg viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="6" fill="#677199"/><path d="M59 11h10v9h9v10h-9v9H59v-9h-9V20h9z" fill="#fff"/><rect x="9" y="13" width="14" height="11" rx="2.5" fill="#88d4e2"/><path d="M9 43h30" stroke="#fff" stroke-width="3.5"/></svg><div><b>Kranken&shy;kassen&shy;karte</b><span>Name der Kasse</span></div></li>
+    <li><svg viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="6" fill="#fff"/><path d="M0 6a6 6 0 0 1 6-6h74a6 6 0 0 1 6 6v9H0z" fill="#677199"/><path d="M9 27h50" stroke="#1e1c35" stroke-width="3.5"/><path d="M9 40h68" stroke="#7baac2" stroke-width="6" stroke-dasharray="4 1.8"/></svg><div><b>Sozial&shy;versicherungs&shy;ausweis</b><span>12-stellige Nummer</span></div></li>
+    <li><svg viewBox="0 0 86 54" aria-hidden="true"><rect width="86" height="54" rx="6" fill="#fff"/><path d="M2 4l41 27L84 4" fill="none" stroke="#677199" stroke-width="3.5"/><path d="M2 51l27-28M84 51L57 23" stroke="#c9d6e2" stroke-width="3"/></svg><div><b>Brief mit <i style="font-style:normal;white-space:nowrap">Steuer-ID</i></b><span>11 Ziffern</span></div></li>
   </ul>
 </section>
 
@@ -426,6 +433,33 @@ form section:not(.staff) .opts label:has(input:focus-visible){box-shadow:0 0 0 4
 form .f.bad .opts label{border-color:var(--bad);background:var(--badbg)}
 .eye{padding:0 16px;color:#d3e2ef;border-color:#52658f}
 @media(max-width:600px){.badgewrap{--w:104px}.top{padding-right:calc(max(5vw,16px) + 120px)}.start .badgewrap{--w:132px}.welcome h2{font-size:38px!important;padding-right:140px;min-height:170px}.start #next{font-size:19px;padding:0 14px}.ready li{flex-direction:column;gap:2px}.ready span{text-align:left}.pinrow{flex-wrap:wrap}}
+</style>
+<style>
+/* Startseite: die zwei Figuren aus dem Logo, groß im weißen Kreis auf Türkis */
+.held{display:none}
+body.start{background:#88d4e2;color:#1e1c35}body.start::after{display:none}
+.start .topband{display:none}
+.start .held{display:block;position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.held svg{pointer-events:auto;position:absolute;top:-9vw;right:-9vw;width:min(84vw,58vh);cursor:default;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.held svg{display:block;height:auto;overflow:visible}
+.ring{stroke-dasharray:100;animation:ring 1.6s ease-out both}
+.fig{transform-origin:441px 610px}.fig.a{animation:fa 1.3s .15s cubic-bezier(.2,.9,.3,1) both}.fig.b{animation:fb 1.3s .3s cubic-bezier(.2,.9,.3,1) both}
+@keyframes ring{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@keyframes fa{from{transform:rotate(-38deg) scale(.7);opacity:0}}
+@keyframes fb{from{transform:rotate(38deg) scale(.7);opacity:0}}
+.start main{max-width:1180px;min-height:100vh;min-height:100svh;padding-top:0;padding-bottom:calc(128px + env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:flex-end;pointer-events:none}
+.start main #form{pointer-events:none}
+.welcome h2{color:#1e1c35!important;font-weight:850;font-size:clamp(46px,10.6vw,92px)!important;line-height:.95;letter-spacing:-.045em;width:auto;max-width:6.4em;min-height:0;padding:0;margin:0 0 .3em!important}
+.welcome .lead{color:#1e1c35;font-size:clamp(18px,2.5vw,21px);max-width:none;margin:0 0 20px}
+.karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.karten svg{display:block;width:100%;height:auto;filter:none;border-radius:8px;box-shadow:0 8px 0 -3px rgba(30,28,53,.16)}
+.karten li:nth-child(odd) svg{transform:rotate(-3deg)}.karten li:nth-child(even) svg{transform:rotate(2.5deg)}
+.karten div{margin-top:16px}.karten b{display:block;font-size:16px;line-height:1.2;font-weight:800;hyphens:manual}.karten span{display:block;font-size:15px;line-height:1.3;margin-top:3px}
+.start .nav{background:linear-gradient(transparent,#88d4e2 30%)}.start .nav .in{max-width:calc(1180px - 2*max(5vw,16px))}
+.start #next{background:#1e1c35;border-color:#1e1c35;color:#fff;min-height:72px}.start #next:active{background:#37345c}
+.start #fresh{color:#1e1c35;border-color:#1e1c35;background:transparent}
+@media(orientation:landscape) and (min-width:800px){.held svg{top:-10vh;right:-1vw;width:min(44vw,60vh)}.welcome h2{font-size:clamp(46px,7.4vw,96px)!important}.karten{max-width:none}.karten svg{max-width:150px}}
+@media(max-width:600px){.held svg{width:78vw;top:-13vw;right:-13vw}.start main{padding-top:68vw}.karten{grid-template-columns:minmax(0,1fr);gap:12px}.karten li{display:flex;align-items:center;gap:16px}.karten svg{width:62px;flex:none}.karten div{margin:0}}
 </style>
 <nav class="nav" id="nav"><div class="in">
   <button type="button" class="btn ghost" id="back">Zurück</button>
@@ -1103,7 +1137,7 @@ V('pin').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();s
 const eye=on=>{V('pin').type=on?'text':'password';V('pineye').textContent=on?'Verbergen':'Zeigen';V('pineye').setAttribute('aria-pressed',on)};
 V('pineye').addEventListener('click',()=>{eye(V('pin').type==='password');V('pin').focus()});
 /* Versteckter Zugang: auf der Startseite Doppelklick auf das Logo */
-let taps=[];$('.logo').addEventListener('click',()=>{const n=Date.now();taps=taps.filter(t=>n-t<800);taps.push(n);if(taps.length>=2){taps=[];if(step===0&&!officeOpen())openArchiv()}});
+let taps=[];$('#held').addEventListener('click',()=>{const n=Date.now();taps=taps.filter(t=>n-t<800);taps.push(n);if(taps.length>=2){taps=[];if(step===0&&!officeOpen())openArchiv()}});
 const openPdfS=(blob,st)=>{const w=window.open(URL.createObjectURL(new Blob([blob],{type:'application/pdf'})),'_blank');st.textContent=w?'PDF geöffnet – dort über „Teilen“ → „Drucken“.':'Bitte Pop-ups erlauben, um zu drucken.'};
 V('donehospi').addEventListener('click',async()=>{if(!record)return;const z=await hospiFor(record,currentId);plainDownload(makeHospi(record,z),`${dfile(record)}_Hospitationsvertrag.pdf`);$('#status').textContent=`✓ Hospitationsvertrag gespeichert (${z.von} – ${z.bis}).`});
 V('donehospiprint').addEventListener('click',async()=>{if(!record)return;const z=await hospiFor(record,currentId);openPdfS(makeHospi(record,z),$('#status'))});
